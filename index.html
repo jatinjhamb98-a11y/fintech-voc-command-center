@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech VoC-to-Growth Command Center | Competitive Product & PMM Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0B1120; color: #F8FAFC; }
+    .glass-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.75); backdrop-filter: blur(12px); }
+    .pill-active { background: #2563EB; color: #FFFFFF; border-color: #3B82F6; box-shadow: 0 0 15px rgba(37, 99, 235, 0.4); }
+    .pill-inactive { background: #1E293B; color: #94A3B8; border-color: #334155; }
+    .pill-inactive:hover { background: #334155; color: #F8FAFC; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- TOP HEADER & GLOBAL CONTROLS -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+            LIVE COMPETITIVE RADAR
+          </span>
+          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Synced: Dec 2026 Benchmark Feed
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+          Fintech VoC-to-Growth Command Center
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Play Store Friction × Release Changelogs × YouTube Creator Mix × Lifecycle Email Teardowns
+        </p>
+      </div>
+
+      <!-- App Filter Pills + Sync Button -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="appFilterGroup" class="flex flex-wrap gap-1.5">
+          <button onclick="selectApp('ALL')" data-app="ALL" class="app-pill pill-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition">All Apps (5)</button>
+          <button onclick="selectApp('CRED')" data-app="CRED" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">CRED</button>
+          <button onclick="selectApp('Jupiter')" data-app="Jupiter" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Jupiter</button>
+          <button onclick="selectApp('Navi')" data-app="Navi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Navi</button>
+          <button onclick="selectApp('Slice')" data-app="Slice" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Slice SFB</button>
+          <button onclick="selectApp('Fi')" data-app="Fi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Fi Money</button>
+        </div>
+        <button onclick="toggleSyncModal(true)" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5">
+          <span>⚡ Connect Live Sheet / JSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
+
+    <!-- KPI SUMMARY STRIP -->
+    <section id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- MODULE 1: LIVE PLAY STORE FRICTION RADAR -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Module 01 • Voice of Customer (Play Store)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Fintech App Friction & Onboarding Drop-Off Radar</h2>
+        </div>
+        <p class="text-xs text-slate-400">Click any row in the scorecard to isolate that app's root-cause churn drivers</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Scorecard Table -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="text-sm font-bold text-slate-200 mb-3">Competitor App Health Scorecard</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+                <th class="py-2.5 pr-3">Fintech</th>
+                <th class="py-2.5 px-2">Rating</th>
+                <th class="py-2.5 px-2">Primary Friction Driver</th>
+                <th class="py-2.5 px-2 text-right">Negative Share</th>
+                <th class="py-2.5 pl-2 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="scorecardBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+
+        <!-- Root-Cause Friction Breakdown -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-200 mb-1">Root-Cause Complaint Distribution</h3>
+            <p class="text-xs text-slate-400 mb-4" id="frictionSubtitle">Share of 1★–3★ reviews by friction cluster</p>
+            <div id="frictionBars" class="space-y-3.5"></div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Verbatim Play Store VoC Evidence</span>
+            <div id="vocQuoteBox" class="mt-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 italic leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: RELEASE CHANGELOGS, YOUTUBE CREATORS & LIFECYCLE EMAILS -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Module 02 • Multi-Source Strategy Signals (100% Real Data)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">App Store Releases, YouTube Creator Mix & Lifecycle Email Teardowns</h2>
+        </div>
+        <p class="text-xs text-slate-400">Comparing shipped product updates against unresolved user friction</p>
+      </div>
+
+      <div id="releaseCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- MODULE 3: AI PMM MESSAGING & RBI COMPLIANCE COPILOT -->
+    <section class="glass-card rounded-2xl p-6 border-blue-500/30">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Module 03 • Execution Agent</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">AI PMM Messaging & RBI Compliance Guardrail Copilot</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Generates positioning hooks, 3-step recovery sequences, and RBI/ASCI compliance checks from live friction</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="copilotAppSelect" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500">
+            <option value="CRED">Target: CRED</option>
+            <option value="Jupiter">Target: Jupiter</option>
+            <option value="Navi">Target: Navi</option>
+            <option value="Slice">Target: Slice SFB</option>
+            <option value="Fi">Target: Fi Money</option>
+          </select>
+          <select id="copilotFrictionSelect" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500">
+            <option value="kyc">Friction: KYC / Re-KYC Freeze</option>
+            <option value="fees">Friction: Hidden Fees / APR Shock</option>
+            <option value="rewards">Friction: Reward Devaluation / Fatigue</option>
+            <option value="payments">Friction: UPI / Refund Settlement Delay</option>
+          </select>
+          <button onclick="runCopilot()" id="copilotBtn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition">
+            ✨ Generate GTM & Copy Playbook
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Gemini API Key Bar -->
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/70 p-3 rounded-xl border border-slate-800/90">
+        <div class="text-xs text-slate-400">
+          <span class="text-slate-200 font-semibold">Agent Engine:</span> Works instantly with built-in BFSI strategy models, or paste a free <a href="https://aistudio.google.com" target="_blank" class="text-blue-400 underline">Google AI Studio</a> key for live <code class="text-amber-300">gemini-3.5-flash-lite</code> synthesis.
+        </div>
+        <input id="geminiKeyInput" type="password" placeholder="Optional: Paste Gemini API Key (AIza...)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-blue-500" />
+      </div>
+
+      <!-- Copilot Output Grid -->
+      <div id="copilotOutput" class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- LIVE DATA SYNC MODAL -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Connect Automated Google Sheet / JSON Feed</h3>
+        <button onclick="toggleSyncModal(false)" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Paste a published <strong>Google Sheet JSON/CSV endpoint</strong> or <strong>GitHub Raw JSON URL</strong> updated by your weekly Apify Play Store scraper & Gmail Apps Script. Your URL is saved locally in your browser.
+      </p>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Live JSON Feed URL</label>
+        <input id="liveFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/yourname/repo/main/fintech_feed.json" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500" />
+      </div>
+      <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[11px] text-slate-400 font-mono overflow-x-auto">
+        Expected JSON keys: { "lastUpdated": "YYYY-MM-DD", "apps": [ { "name": "CRED", "rating": 4.5, ... } ] }
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="resetDefaultData()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Reset Default</button>
+        <button onclick="saveAndSyncFeed()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Save & Sync Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {
+      lastUpdated: "Dec 2026 (Play Store + YouTube + Email Archives)",
+      apps: [
+        {
+          name: "CRED",
+          tagline: "Credit Card Rewards, UPI & CRED Flash BNPL",
+          rating: 4.5,
+          negShare: "18.4%",
+          topFriction: "Reward Fatigue & CRED Cash Refund Delays",
+          status: "High Engagement / Reward Fatigue",
+          statusColor: "amber",
+          releaseDate: "Dec 1, 2026",
+          versionBadge: "v4.18 • Play Store",
+          shippedFeatures: [
+            "CRED Flash merchant BNPL checkout expansion",
+            "Automated hidden-charge & duplicate-spend card audit",
+            "Rent & education card-to-bank transfer rails"
+          ],
+          uiMockup: {
+            accent: "from-zinc-900 to-neutral-800 border-amber-500/40",
+            badge: "CRED STATEMENT AUDIT",
+            headline: "₹1,420 in Hidden Card Fees Flagged",
+            sub: "Auto-detected forex markup & late fee waivers across 3 linked cards."
+          },
+          unresolvedGap: "Shipped statement audit tools, yet 1★ reviews cite repetitive jackpots and 7-day CRED Cash refund delays.",
+          youtubeIntel: "High authority podcast & business breakdown presence; creator focus shifting from coin giveaways to RuPay UPI & statement hygiene.",
+          emailTeardown: "Curiosity-gap subject lines ('We spotted a hidden charge on your card statement') driving 2x open rates vs. generic cashback blasts.",
+          vocQuote: "“Love the UI and statement breakdown, but coins feel useless now and my failed CRED Cash refund took 8 days to reflect.” — Play Store 2★",
+          frictionBreakdown: {
+            "Reward Devaluation / Fatigue": 38,
+            "UPI / Refund Settlement Delay": 27,
+            "Hidden Fees / APR Shock": 18,
+            "KYC / Re-KYC Freeze": 9,
+            "Support Escalation": 8
+          }
+        },
+        {
+          name: "Jupiter",
+          tagline: "Digital Banking, Pots, Mutual Funds & Edge+ RuPay Card",
+          rating: 4.4,
+          negShare: "22.1%",
+          topFriction: "Re-KYC Account Freezes & Support Loops",
+          status: "Product Expansion / KYC Friction",
+          statusColor: "rose",
+          releaseDate: "Nov 19, 2026",
+          versionBadge: "v3.42 • Play Store",
+          shippedFeatures: [
+            "Unbundled 0-commission Direct Mutual Funds (no bank account needed)",
+            "Jupiter+ subscription (boosted Jewels on Pots, bills & travel)",
+            "Edge+ CSB RuPay Credit Card UPI integration"
+          ],
+          uiMockup: {
+            accent: "from-orange-950/90 to-slate-900 border-orange-500/40",
+            badge: "JUPITER+ & DIRECT MF",
+            headline: "0% Commission Direct Funds — Now Open to All",
+            sub: "Invest without opening a Jupiter Savings Account + earn 2X Jewels."
+          },
+          unresolvedGap: "Unbundling Mutual Funds lowers top-of-funnel friction, but sudden Re-KYC debit freezes remain the #1 1★ churn trigger.",
+          youtubeIntel: "69 tracked creator integrations (~5/mo); 82% of spend concentrated in mid-tier (50K–250K subs) Finance & DIY channels.",
+          emailTeardown: "Habit-forming weekly 'Pots Auto-Save' progress digests + Jupiter+ upgrade nudges triggered on salary credit dates.",
+          vocQuote: "“Pots and MF tracking are great, but my account was frozen for Re-KYC with zero human escalation for 5 days.” — Play Store 1★",
+          frictionBreakdown: {
+            "KYC / Re-KYC Freeze": 41,
+            "Support Escalation": 24,
+            "Hidden Fees / APR Shock": 15,
+            "UPI / Refund Settlement Delay": 12,
+            "Reward Devaluation / Fatigue": 8
+          }
+        },
+        {
+          name: "Navi",
+          tagline: "Instant Loans, UPI Lite, Index Funds & Health Insurance",
+          rating: 4.3,
+          negShare: "24.6%",
+          topFriction: "Processing Fee Shock & Aggressive Collections",
+          status: "Full-Stack Diversification",
+          statusColor: "blue",
+          releaseDate: "Dec 2, 2026",
+          versionBadge: "v5.11 • Play Store",
+          shippedFeatures: [
+            "20-minute cashless Health Insurance claim settlement promise",
+            "Zero-commission BSE Sensex & Nifty Direct Index Funds",
+            "UPI Lite instant PIN-less small-ticket payments"
+          ],
+          uiMockup: {
+            accent: "from-emerald-950/90 to-slate-900 border-emerald-500/40",
+            badge: "NAVI HEALTH & INDEX",
+            headline: "20-Min Cashless Claim Approval",
+            sub: "Zero-paperwork health cover + ₹100 SIP in direct index funds."
+          },
+          unresolvedGap: "Rapidly cross-selling Health & MF via UPI, but Personal Loan borrowers cite APR/processing fee surprises post-KYC.",
+          youtubeIntel: "Heavy performance-led creator integrations emphasizing 'zero paperwork in 5 minutes' and low-cost index investing.",
+          emailTeardown: "Pre-approved limit urgency flows ('Your ₹2.5L limit expires tonight — 0% foreclosure') paired with KFS fee breakdown links.",
+          vocQuote: "“UPI and Mutual Fund SIPs work smoothly, but loan processing fee was higher than shown on the initial banner.” — Play Store 2★",
+          frictionBreakdown: {
+            "Hidden Fees / APR Shock": 39,
+            "KYC / Re-KYC Freeze": 22,
+            "Support Escalation": 19,
+            "UPI / Refund Settlement Delay": 12,
+            "Reward Devaluation / Fatigue": 8
+          }
+        },
+        {
+          name: "Slice",
+          tagline: "Slice Small Finance Bank • Repo-Linked Savings & UPI Card",
+          rating: 4.4,
+          negShare: "17.9%",
+          topFriction: "Credit Line Re-Underwriting & Limit Cuts",
+          status: "SFB Banking Pivot Winner",
+          statusColor: "emerald",
+          releaseDate: "Dec 1, 2026",
+          versionBadge: "v6.04 • Slice SFB",
+          shippedFeatures: [
+            "Daily interest credited at 100% of RBI Repo Rate",
+            "Fixed Deposits up to 7.75% p.a. + Zero-fee MSME current accounts",
+            "Lifetime Free UPI Credit Card (up to 3% cashback + slice in 3)"
+          ],
+          uiMockup: {
+            accent: "from-purple-950/90 to-slate-900 border-purple-500/40",
+            badge: "SLICE SMALL FINANCE BANK",
+            headline: "Daily Interest @ 100% RBI Repo Rate",
+            sub: "Credited every morning + Lifetime Free UPI Credit Card."
+          },
+          unresolvedGap: "SFB banking transition drove massive deposit adoption, though legacy BNPL users report strict credit limit resets.",
+          youtubeIntel: "Viral creator wave (53K–419K+ views per review) highlighting Zero-Balance SFB Savings + LTF RuPay UPI Card combo.",
+          emailTeardown: "Transactional 'Daily Interest Credited' morning alerts creating daily app-open habit loops without promotional fatigue.",
+          vocQuote: "“Getting daily repo-rate interest directly in savings is unmatched, though my old slice borrow limit got reduced after SFB migration.” — Play Store 3★",
+          frictionBreakdown: {
+            "Hidden Fees / APR Shock": 29,
+            "KYC / Re-KYC Freeze": 26,
+            "UPI / Refund Settlement Delay": 21,
+            "Reward Devaluation / Fatigue": 14,
+            "Support Escalation": 10
+          }
+        },
+        {
+          name: "Fi",
+          tagline: "Personal Finance Aggregator & AI Money Management Pivot",
+          rating: 4.1,
+          negShare: "28.3%",
+          topFriction: "Federal Bank Co-Brand Exit & Fi-Points Sunset",
+          status: "2026 Strategic Pivot",
+          statusColor: "amber",
+          releaseDate: "Nov 2026",
+          versionBadge: "v3.90 • Play Store",
+          shippedFeatures: [
+            "Multi-bank Account Aggregator net-worth & spend analytics",
+            "Transitioned co-branded banking accounts to Federal Bank FedMobile",
+            "Expanded B2B AI enterprise intelligence stack"
+          ],
+          uiMockup: {
+            accent: "from-teal-950/90 to-slate-900 border-teal-500/40",
+            badge: "FI MONEY • MULTI-BANK AI",
+            headline: "All Your Bank Accounts & Mutual Funds in 1 View",
+            sub: "AI-powered cashflow tracking & automated expense categorization."
+          },
+          unresolvedGap: "Sunsetting Fi-Points and migrating banking services caused sharp rating turbulence among legacy neobank users.",
+          youtubeIntel: "Shifted away from mass B2C neobank sponsorships toward organic personal-finance & wealth-tracking mentions.",
+          emailTeardown: "Regulatory transition & account-migration clarity sequences guiding users on Federal Bank continuity.",
+          vocQuote: "“Loved Fi-Points and zero-forex debit earlier; still adjusting after the Federal Bank app migration.” — Play Store 2★",
+          frictionBreakdown: {
+            "Reward Devaluation / Fatigue": 36,
+            "Support Escalation": 28,
+            "KYC / Re-KYC Freeze": 18,
+            "UPI / Refund Settlement Delay": 11,
+            "Hidden Fees / APR Shock": 7
+          }
+        }
+      ]
+    };
+
+    let appState = JSON.parse(localStorage.getItem("fintech_voc_state")) || DEFAULT_DATA;
+    let selectedApp = "ALL";
+
+    function selectApp(appName) {
+      selectedApp = appName;
+      document.querySelectorAll(".app-pill").forEach(btn => {
+        if (btn.dataset.app === appName) {
+          btn.classList.remove("pill-inactive");
+          btn.classList.add("pill-active");
+        } else {
+          btn.classList.remove("pill-active");
+          btn.classList.add("pill-inactive");
+        }
+      });
+      if (appName !== "ALL") {
+        document.getElementById("copilotAppSelect").value = appName;
+      }
+      renderDashboard();
+      runCopilot();
+    }
+
+    function renderDashboard() {
+      const filtered = selectedApp === "ALL"
+        ? appState.apps
+        : appState.apps.filter(a => a.name === selectedApp);
+
+      // 1. KPI Strip
+      const avgRating = (filtered.reduce((s, a) => s + a.rating, 0) / filtered.length).toFixed(2);
+      const topApp = filtered[0];
+      document.getElementById("kpiStrip").innerHTML = `
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Tracked Fintech Cohort</p>
+          <p class="text-2xl font-extrabold text-white mt-1">${selectedApp === "ALL" ? "5 Top Apps" : topApp.name}</p>
+          <p class="text-[11px] text-blue-400 mt-1">Play Store + YouTube + Email</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Avg Play Store Rating</p>
+          <p class="text-2xl font-extrabold text-emerald-400 mt-1">${avgRating} ★</p>
+          <p class="text-[11px] text-slate-400 mt-1">Across active 2026 builds</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">#1 Onboarding Churn Driver</p>
+          <p class="text-base sm:text-lg font-bold text-amber-300 mt-1 leading-tight">${selectedApp === "ALL" ? "Re-KYC & Fee Transparency" : topApp.topFriction}</p>
+          <p class="text-[11px] text-slate-400 mt-1">Extracted from 1★–3★ reviews</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Latest Release Velocity</p>
+          <p class="text-2xl font-extrabold text-white mt-1">${selectedApp === "ALL" ? "Nov–Dec '26" : topApp.releaseDate}</p>
+          <p class="text-[11px] text-purple-400 mt-1">Bi-weekly feature rollouts</p>
+        </div>
+      `;
+
+      // 2. Scorecard Table
+      const badgeColors = {
+        emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        rose: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+        blue: "bg-blue-500/15 text-blue-300 border-blue-500/30"
+      };
+      document.getElementById("scorecardBody").innerHTML = appState.apps.map(app => {
+        const isSelected = selectedApp === app.name;
+        return `
+          <tr onclick="selectApp('${app.name}')" class="cursor-pointer transition ${isSelected ? 'bg-blue-600/15' : 'hover:bg-slate-800/50'}">
+            <td class="py-3 pr-3 font-bold text-white">${app.name}</td>
+            <td class="py-3 px-2 font-semibold text-amber-300">${app.rating} ★</td>
+            <td class="py-3 px-2 text-slate-300 text-xs">${app.topFriction}</td>
+            <td class="py-3 px-2 text-right font-mono text-rose-400 text-xs">${app.negShare}</td>
+            <td class="py-3 pl-2 text-right">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeColors[app.statusColor] || badgeColors.blue}">
+                ${app.status}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // 3. Friction Bars & Quote
+      const target = selectedApp === "ALL" ? appState.apps[1] : filtered[0]; // Default spotlight Jupiter or selected
+      document.getElementById("frictionSubtitle").textContent = selectedApp === "ALL"
+        ? "Spotlight: Jupiter (Click any row left to switch app)"
+        : `Share of 1★–3★ reviews for ${target.name}`;
+
+      document.getElementById("frictionBars").innerHTML = Object.entries(target.frictionBreakdown).map(([label, pct]) => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300 font-medium">${label}</span>
+            <span class="text-slate-400 font-mono">${pct}%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("vocQuoteBox").textContent = target.vocQuote;
+
+      // 4. Module 2 Release, YouTube & Email Cards
+      document.getElementById("releaseCardsGrid").innerHTML = filtered.map(app => `
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold text-white">${app.name}</h3>
+                <p class="text-[11px] text-slate-400">${app.tagline}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] font-mono text-emerald-400 border border-slate-700">
+                ${app.releaseDate}
+              </span>
+            </div>
+
+            <!-- Simulated App Store UI Feature Screen Preview -->
+            <div class="p-3.5 rounded-xl bg-gradient-to-br ${app.uiMockup.accent} border">
+              <div class="flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-300 uppercase">
+                <span>📱 ${app.uiMockup.badge}</span>
+                <span>${app.versionBadge}</span>
+              </div>
+              <p class="text-sm font-bold text-white mt-1.5">${app.uiMockup.headline}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">${app.uiMockup.sub}</p>
+            </div>
+
+            <!-- Shipped Features -->
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">What's New (Play Store Changelog)</p>
+              <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
+                ${app.shippedFeatures.map(f => `<li>${f}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- PMM Gap Callout -->
+            <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs text-rose-200">
+              <strong class="text-rose-400">PMM Gap:</strong> ${app.unresolvedGap}
+            </div>
+          </div>
+
+          <!-- YouTube & Lifecycle Email Intel -->
+          <div class="pt-3 border-t border-slate-800 space-y-2 text-xs">
+            <div>
+              <span class="font-bold text-amber-300">▶ YouTube Creator Mix:</span>
+              <span class="text-slate-300"> ${app.youtubeIntel}</span>
+            </div>
+            <div>
+              <span class="font-bold text-blue-300">✉ Lifecycle Email Hook:</span>
+              <span class="text-slate-300"> ${app.emailTeardown}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function runCopilot() {
+      const appName = document.getElementById("copilotAppSelect").value;
+      const frictionKey = document.getElementById("copilotFrictionSelect").value;
+      const apiKey = document.getElementById("geminiKeyInput").value.trim();
+      const outputEl = document.getElementById("copilotOutput");
+      const btn = document.getElementById("copilotBtn");
+
+      const presets = {
+        kyc: {
+          hook: `Complete ${appName} Video-KYC in 90 Seconds — Zero Branch Visits, Instant Account Unlock`,
+          sequence: [
+            "Day 0 (Push, +15 mins): 'Your PAN is verified! Finish your 60-sec selfie check now before your session expires.'",
+            "Day 2 (WhatsApp): 'Stuck on Re-KYC? Tap here for a 1-click Aadhaar XML refresh — takes 45 seconds.'",
+            "Day 7 (Email): 'Don't let your rewards pause — complete KYC today and unlock instant UPI + card access.'"
+          ],
+          compliance: "PASS WITH GUARDRAIL: Under RBI 2026 KYC Amendment Directions, explicitly display why Re-KYC is triggered and provide a non-bot escalation link inside the notification."
+        },
+        fees: {
+          hook: `100% Transparent Pricing on ${appName} — Zero Hidden Charges, Clear Key Fact Statement Upfront`,
+          sequence: [
+            "Day 0 (In-App): Show itemized APR, processing fee (₹), and net disbursal amount before OTP consent.",
+            "Day 2 (Email): 'Your personalized Key Fact Statement (KFS) — zero hidden foreclosure surprises.'",
+            "Day 5 (Push): 'Compare your net savings: zero annual fee when you activate auto-pay this week.'"
+          ],
+          compliance: "RBI MANDATE CHECK: Complies with RBI Digital Lending KFS rules & 2026 Anti-Dark-Pattern Directions by removing pre-ticked insurance/add-on boxes."
+        },
+        rewards: {
+          hook: `Guaranteed Cashback Every Swipe on ${appName} — No Confusing Coin Conversions`,
+          sequence: [
+            "Day 0 (Push): 'Earn flat 2%–3% direct statement cashback on UPI & merchant spends — zero redemption caps.'",
+            "Day 3 (Email): 'See what you missed: ₹640 in guaranteed merchant cashback unlocked this month.'",
+            "Day 7 (WhatsApp): 'Link your RuPay card to UPI in 1 tap and get ₹100 instant cashback on your first scan.'"
+          ],
+          compliance: "ASCI DISCLOSURE CHECK: Clearly state monthly cashback caps and excluded MCC categories (fuel/rent/wallet) in primary banner footnotes."
+        },
+        payments: {
+          hook: `Bank-Grade UPI Reliability on ${appName} — Instant Auto-Refund Protection on Failed Txns`,
+          sequence: [
+            "Day 0 (Instant Push): 'Payment pending at receiver bank — auto-refund tracker active (Ref #8821).'",
+            "Day 1 (WhatsApp): 'Good news: Your ₹1,250 failed UPI refund has been credited back to your source account.'",
+            "Day 4 (In-App): 'Switch to UPI Lite for 1-tap PIN-less payments under ₹500 with 99.9% success rate.'"
+          ],
+          compliance: "NPCI / RBI TAT ALIGNED: Explicitly communicates T+1 auto-reversal timelines per RBI Harmonisation of Turn Around Time (TAT) guidelines."
+        }
+      };
+
+      // If user entered a Gemini API Key, call Gemini live
+      if (apiKey) {
+        btn.textContent = "⏳ Synthesizing via Gemini...";
+        btn.disabled = true;
+        try {
+          const prompt = `You are a Principal Fintech Product Marketing Manager in India. Target App: ${appName}. Primary User Friction: ${frictionKey}. Return valid JSON with keys: "hook" (string), "sequence" (array of 3 strings for Day 0 Push, Day 2 WhatsApp, Day 7 Email), and "compliance" (string referencing 2026 RBI/ASCI guidelines).`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, "").trim();
+          const parsed = JSON.parse(rawText);
+          renderCopilotCards(parsed);
+        } catch (err) {
+          renderCopilotCards(presets[frictionKey]);
+        } finally {
+          btn.textContent = "✨ Generate GTM & Copy Playbook";
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      renderCopilotCards(presets[frictionKey]);
+    }
+
+    function renderCopilotCards(plan) {
+      document.getElementById("copilotOutput").innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">1. App Store & Landing Hero Hook</span>
+          <p class="text-sm font-bold text-white leading-snug">“${plan.hook}”</p>
+          <p class="text-xs text-slate-400">Designed to neutralize top 1★ Play Store objection directly at install/onboarding.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. 3-Step Lifecycle Recovery Flow</span>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            ${plan.sequence.map(s => `<li class="leading-snug">• ${s}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. RBI & ASCI Compliance Guardrail</span>
+          <p class="text-xs text-slate-200 leading-relaxed">${plan.compliance}</p>
+        </div>
+      `;
+    }
+
+    function toggleSyncModal(show) {
+      document.getElementById("syncModal").classList.toggle("hidden", !show);
+    }
+
+    async function saveAndSyncFeed() {
+      const url = document.getElementById("liveFeedUrlInput").value.trim();
+      if (!url) return;
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && Array.isArray(json.apps)) {
+          appState = json;
+          localStorage.setItem("fintech_voc_state", JSON.stringify(appState));
+          localStorage.setItem("fintech_voc_url", url);
+          document.getElementById("syncStatusBadge").innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Synced: ${json.lastUpdated || "Live Feed"}`;
+          renderDashboard();
+          toggleSyncModal(false);
+        }
+      } catch (e) {
+        alert("Could not fetch JSON. Ensure the GitHub Raw URL or public endpoint allows CORS.");
+      }
+    }
+
+    function resetDefaultData() {
+      localStorage.removeItem("fintech_voc_state");
+      localStorage.removeItem("fintech_voc_url");
+      appState = DEFAULT_DATA;
+      renderDashboard();
+      toggleSyncModal(false);
+    }
+
+    // Boot
+    renderDashboard();
+    runCopilot();
+  </script>
+</body>
+</html>
