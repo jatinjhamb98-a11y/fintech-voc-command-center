@@ -1,0 +1,67 @@
+import os, json, requests
+from datetime import datetime
+
+APIFY_TOKEN = os.environ["APIFY_TOKEN"]
+GEMINI_KEY = os.environ["GEMINI_API_KEY"]
+
+APPS = {
+    "CRED": "com.dreamplug.androidapp",
+    "Jupiter": "money.jupiter",
+    "Navi": "com.naviapp",
+    "Slice": "indwin.c3.shareapp",
+    "Fi": "com.epifi.paisa"
+}
+
+def fetch_playstore_data(app_id):
+    # Calls Apify's official Google Play Scraper synchronously for latest 25 reviews + metadata
+    url = f"https://api.apify.com/v2/acts/apify~google-play-scraper/run-sync-get-dataset-items?token={APIFY_TOKEN}"
+    payload = {
+        "startUrls": [{"url": f"https://play.google.com/store/apps/details?id={app_id}&hl=en_IN"}],
+        "maxItems": 25,
+        "sort": "NEWEST"
+    }
+    res = requests.post(url, json=payload, timeout=120)
+    return res.json() if res.ok else []
+
+def summarize_with_gemini(app_name, raw_items):
+    snippets = [f"{r.get('score')}★: {r.get('text', '')[:180]}" for r in raw_items[:20] if r.get("text")]
+    prompt = f"""
+    Analyze these recent Google Play Store reviews for {app_name} (Indian fintech):
+    {chr(10).join(snippets)}
+    
+    Return ONLY valid JSON with keys:
+    "topFriction" (short 4-5 word phrase),
+    "negShare" (e.g. "21.4%"),
+    "vocQuote" (1 realistic composite user quote summarizing the #1 complaint),
+    "unresolvedGap" (1 sentence comparing product updates vs user complaints).
+    """
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+    res = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=60)
+    text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+    clean = text.replace("```json", "").replace("```", "").strip()
+    return json.loads(clean)
+
+def main():
+    # Load existing feed to preserve static UI mockups & baseline fields
+    with open("fintech_feed.json", "r") as f:
+        feed = json.load(f)
+
+    feed["lastUpdated"] = datetime.utcnow().strftime("%b %d, %Y (Auto-Synced)")
+
+    for app in feed["apps"]:
+        app_id = APPS.get(app["name"])
+        if not app_id:
+            continue
+        items = fetch_playstore_data(app_id)
+        if items:
+            ai_summary = summarize_with_gemini(app["name"], items)
+            app["topFriction"] = ai_summary.get("topFriction", app["topFriction"])
+            app["negShare"] = ai_summary.get("negShare", app["negShare"])
+            app["vocQuote"] = ai_summary.get("vocQuote", app["vocQuote"])
+            app["unresolvedGap"] = ai_summary.get("unresolvedGap", app["unresolvedGap"])
+
+    with open("fintech_feed.json", "w") as f:
+        json.dump(feed, f, indent=2)
+
+if __name__ == "__main__":
+    main()
