@@ -1,0 +1,170 @@
+{
+  "lastUpdated": "Dec 2026 (Play Store + YouTube + Email Archives)",
+  "apps": [
+    {
+      "name": "CRED",
+      "tagline": "Credit Card Rewards, UPI & CRED Flash BNPL",
+      "rating": 4.5,
+      "negShare": "18.4%",
+      "topFriction": "Reward Fatigue & CRED Cash Refund Delays",
+      "status": "High Engagement / Reward Fatigue",
+      "statusColor": "amber",
+      "releaseDate": "Dec 1, 2026",
+      "versionBadge": "v4.18 • Play Store",
+      "shippedFeatures": [
+        "CRED Flash merchant BNPL checkout expansion",
+        "Automated hidden-charge & duplicate-spend card audit",
+        "Rent & education card-to-bank transfer rails"
+      ],
+      "uiMockup": {
+        "accent": "from-zinc-900 to-neutral-800 border-amber-500/40",
+        "badge": "CRED STATEMENT AUDIT",
+        "headline": "₹1,420 in Hidden Card Fees Flagged",
+        "sub": "Auto-detected forex markup & late fee waivers across 3 linked cards."
+      },
+      "unresolvedGap": "Shipped statement audit tools, yet 1★ reviews cite repetitive jackpots and 7-day CRED Cash refund delays.",
+      "youtubeIntel": "High authority podcast & business breakdown presence; creator focus shifting from coin giveaways to RuPay UPI & statement hygiene.",
+      "emailTeardown": "Curiosity-gap subject lines ('We spotted a hidden charge on your card statement') driving 2x open rates vs. generic cashback blasts.",
+      "vocQuote": "“Love the UI and statement breakdown, but coins feel useless now and my failed CRED Cash refund took 8 days to reflect.” — Play Store 2★",
+      "frictionBreakdown": {
+        "Reward Devaluation / Fatigue": 38,
+        "UPI / Refund Settlement Delay": 27,
+        "Hidden Fees / APR Shock": 18,
+        "KYC / Re-KYC Freeze": 9,
+        "Support Escalation": 8
+      }
+    },
+    {
+      "name": "Jupiter",
+      "tagline": "Digital Banking, Pots, Mutual Funds & Edge+ RuPay Card",
+      "rating": 4.4,
+      "negShare": "22.1%",
+      "topFriction": "Re-KYC Account Freezes & Support Loops",
+      "status": "Product Expansion / KYC Friction",
+      "statusColor": "rose",
+      "releaseDate": "Nov 19, 2026",
+      "versionBadge": "v3.42 • Play Store",
+      "shippedFeatures": [
+        "Unbundled 0-commission Direct Mutual Funds (no bank account needed)",
+        "Jupiter+ subscription (boosted Jewels on Pots, bills & travel)",
+        "Edge+ CSB RuPay Credit Card UPI integration"
+      ],
+      "uiMockup": {
+        "accent": "from-orange-950/90 to-slate-900 border-orange-500/40",
+        "badge": "JUPITER+ & DIRECT MF",
+        "headline": "0% Commission Direct Funds — Now Open to All",
+        "sub": "Invest without opening a Jupiter Savings Account + earn 2X Jewels."
+      },
+      "unresolvedGap": "Unbundling Mutual Funds lowers top-of-funnel friction, but sudden Re-KYC debit freezes remain the #1 1★ churn trigger.",
+      "youtubeIntel": "69 tracked creator integrations (~5/mo); 82% of spend concentrated in mid-tier (50K–250K subs) Finance & DIY channels.",
+      "emailTeardown": "Habit-forming weekly 'Pots Auto-Save' progress digests + Jupiter+ upgrade nudges triggered on salary credit dates.",
+      "vocQuote": "“Pots and MF tracking are great, but my account was frozen for Re-KYC with zero human escalation for 5 days.” — Play Store 1★",
+      "frictionBreakdown": {
+        "KYC / Re-KYC Freeze": 41,
+        "Support Escalation": 24,
+        "Hidden Fees / APR Shock": 15,
+        "UPI / Refund Settlement Delay": 12,
+        "Reward Devaluation / Fatigue": 8
+      }
+    },
+    {
+      "name": "Navi",
+      "tagline": "Instant Loans, UPI Lite, Index Funds & Health Insurance",
+      "rating": 4.3,
+      "negShare": "24.6%",
+      "topFriction": "Processing Fee Shock & Aggressive Collections",
+      "status": "Full-Stack Diversification",
+      "statusColor": "blue",
+      "releaseDate": "Dec 2, 2026",
+      "versionBadge": "v5.11 • Play Store",
+      "shippedFeatures": [
+        "20-minute cashless Health Insurance claim settlement promise",
+        "Zero-commission BSE Sensex & Nifty Direct Index Funds",
+        "UPI Lite instant PIN-less small-ticket payments"
+      ],
+      "uiMockup": {
+        "accent": "from-emerald-950/90 to-slate-900 border-emerald-500/40",
+        "badge": "NAVI HEALTH & INDEX",
+        "headline": "20-Min Cashless Claim Approval",
+        "sub": "Zero-paperwork health cover + ₹100 SIP in direct index funds."
+      },
+      "unresolvedGap": "Rapidly cross-selling Health & MF via UPI, but Personal Loan borrowers cite APR/processing fee surprises post-KYC.",
+      "youtubeIntel": "Heavy performance-led creator integrations emphasizing 'zero paperwork in 5 minutes' and low-cost index investing.",
+      "emailTeardown": "Pre-approved limit urgency flows ('Your ₹2.5L limit expires tonight — 0% foreclosure') paired with KFS fee breakdown links.",
+      "vocQuote": "“UPI and Mutual Fund SIPs work smoothly, but loan processing fee was higher than shown on the initial banner.” — Play Store 2★",
+      "frictionBreakdown": {
+        "Hidden Fees / APR Shock": 39,
+        "KYC / Re-KYC Freeze": 22,
+        "Support Escalation": 19,
+        "UPI / Refund Settlement Delay": 12,
+        "Reward Devaluation / Fatigue": 8
+      }
+    },
+    {
+      "name": "Slice",
+      "tagline": "Slice Small Finance Bank • Repo-Linked Savings & UPI Card",
+      "rating": 4.4,
+      "negShare": "17.9%",
+      "topFriction": "Credit Line Re-Underwriting & Limit Cuts",
+      "status": "SFB Banking Pivot Winner",
+      "statusColor": "emerald",
+      "releaseDate": "Dec 1, 2026",
+      "versionBadge": "v6.04 • Slice SFB",
+      "shippedFeatures": [
+        "Daily interest credited at 100% of RBI Repo Rate",
+        "Fixed Deposits up to 7.75% p.a. + Zero-fee MSME current accounts",
+        "Lifetime Free UPI Credit Card (up to 3% cashback + slice in 3)"
+      ],
+      "uiMockup": {
+        "accent": "from-purple-950/90 to-slate-900 border-purple-500/40",
+        "badge": "SLICE SMALL FINANCE BANK",
+        "headline": "Daily Interest @ 100% RBI Repo Rate",
+        "sub": "Credited every morning + Lifetime Free UPI Credit Card."
+      },
+      "unresolvedGap": "SFB banking transition drove massive deposit adoption, though legacy BNPL users report strict credit limit resets.",
+      "youtubeIntel": "Viral creator wave (53K–419K+ views per review) highlighting Zero-Balance SFB Savings + LTF RuPay UPI Card combo.",
+      "emailTeardown": "Transactional 'Daily Interest Credited' morning alerts creating daily app-open habit loops without promotional fatigue.",
+      "vocQuote": "“Getting daily repo-rate interest directly in savings is unmatched, though my old slice borrow limit got reduced after SFB migration.” — Play Store 3★",
+      "frictionBreakdown": {
+        "Hidden Fees / APR Shock": 29,
+        "KYC / Re-KYC Freeze": 26,
+        "UPI / Refund Settlement Delay": 21,
+        "Reward Devaluation / Fatigue": 14,
+        "Support Escalation": 10
+      }
+    },
+    {
+      "name": "Fi",
+      "tagline": "Personal Finance Aggregator & AI Money Management Pivot",
+      "rating": 4.1,
+      "negShare": "28.3%",
+      "topFriction": "Federal Bank Co-Brand Exit & Fi-Points Sunset",
+      "status": "2026 Strategic Pivot",
+      "statusColor": "amber",
+      "releaseDate": "Nov 2026",
+      "versionBadge": "v3.90 • Play Store",
+      "shippedFeatures": [
+        "Multi-bank Account Aggregator net-worth & spend analytics",
+        "Transitioned co-branded banking accounts to Federal Bank FedMobile",
+        "Expanded B2B AI enterprise intelligence stack"
+      ],
+      "uiMockup": {
+        "accent": "from-teal-950/90 to-slate-900 border-teal-500/40",
+        "badge": "FI MONEY • MULTI-BANK AI",
+        "headline": "All Your Bank Accounts & Mutual Funds in 1 View",
+        "sub": "AI-powered cashflow tracking & automated expense categorization."
+      },
+      "unresolvedGap": "Sunsetting Fi-Points and migrating banking services caused sharp rating turbulence among legacy neobank users.",
+      "youtubeIntel": "Shifted away from mass B2C neobank sponsorships toward organic personal-finance & wealth-tracking mentions.",
+      "emailTeardown": "Regulatory transition & account-migration clarity sequences guiding users on Federal Bank continuity.",
+      "vocQuote": "“Loved Fi-Points and zero-forex debit earlier; still adjusting after the Federal Bank app migration.” — Play Store 2★",
+      "frictionBreakdown": {
+        "Reward Devaluation / Fatigue": 36,
+        "Support Escalation": 28,
+        "KYC / Re-KYC Freeze": 18,
+        "UPI / Refund Settlement Delay": 11,
+        "Hidden Fees / APR Shock": 7
+      }
+    }
+  ]
+}
