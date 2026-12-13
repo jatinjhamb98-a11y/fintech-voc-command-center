@@ -3,161 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fintech VoC-to-Growth Command Center | Competitive Product & PMM Intelligence</title>
+  <title>Fintech VoC, Paid Ads & Credit Card PM Benchmark Suite</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #0B1120; color: #F8FAFC; }
-    .glass-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.75); backdrop-filter: blur(12px); }
-    .pill-active { background: #2563EB; color: #FFFFFF; border-color: #3B82F6; box-shadow: 0 0 15px rgba(37, 99, 235, 0.4); }
-    .pill-inactive { background: #1E293B; color: #94A3B8; border-color: #334155; }
-    .pill-inactive:hover { background: #334155; color: #F8FAFC; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070B14; color: #F1F5F9; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .surface-card { background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 17, 32, 0.96) 100%); border: 1px solid rgba(51, 65, 85, 0.65); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); }
+    .pill-active { background: #2563EB; color: #FFFFFF; border-color: #60A5FA; box-shadow: 0 0 18px rgba(37, 99, 235, 0.35); }
+    .pill-inactive { background: rgba(30, 41, 59, 0.7); color: #94A3B8; border-color: rgba(51, 65, 85, 0.8); }
+    .pill-inactive:hover { background: #1E293B; color: #F8FAFC; }
+    .nav-tab-active { background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%); color: #FFFFFF; border-color: #60A5FA; }
+    .nav-tab-inactive { background: rgba(15, 23, 42, 0.8); color: #94A3B8; border-color: rgba(51, 65, 85, 0.6); }
+    .nav-tab-inactive:hover { color: #F8FAFC; border-color: #475569; }
+    .cat-tab-active { background: #10B981; color: #052E16; font-weight: 800; border-color: #34D399; }
+    .cat-tab-inactive { background: #0F172A; color: #94A3B8; border-color: #1E293B; }
+    .cat-tab-inactive:hover { color: #F8FAFC; border-color: #334155; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-track { background: #070B14; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
   </style>
 </head>
 <body class="min-h-screen pb-16">
 
-  <!-- TOP HEADER & GLOBAL CONTROLS -->
-  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
-            LIVE COMPETITIVE RADAR
-          </span>
-          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Synced: Dec 2026 Benchmark Feed
-          </span>
+  <!-- STICKY EXECUTIVE HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#070B14]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              FINTECH PM INTELLIGENCE SUITE
+            </span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Synced: Dec 2026 Live Benchmark
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+            Consumer Fintech Strategy & Card Economics Lab
+          </h1>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
-          Fintech VoC-to-Growth Command Center
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-400">
-          Play Store Friction × Release Changelogs × YouTube Creator Mix × Lifecycle Email Teardowns
-        </p>
+
+        <!-- Global Fintech Cohort Filter (Shown on Tabs 1 & 2) -->
+        <div id="globalAppControls" class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="selectApp('ALL')" data-app="ALL" class="app-pill pill-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition">All Cohort (5)</button>
+            <button onclick="selectApp('CRED')" data-app="CRED" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">CRED</button>
+            <button onclick="selectApp('Jupiter')" data-app="Jupiter" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Jupiter</button>
+            <button onclick="selectApp('Navi')" data-app="Navi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Navi</button>
+            <button onclick="selectApp('Slice')" data-app="Slice" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Slice SFB</button>
+            <button onclick="selectApp('Fi')" data-app="Fi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Fi Money</button>
+          </div>
+          <button onclick="toggleSyncModal(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/30 transition">
+            ⚡ Live Feed
+          </button>
+        </div>
       </div>
 
-      <!-- App Filter Pills + Sync Button -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div id="appFilterGroup" class="flex flex-wrap gap-1.5">
-          <button onclick="selectApp('ALL')" data-app="ALL" class="app-pill pill-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition">All Apps (5)</button>
-          <button onclick="selectApp('CRED')" data-app="CRED" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">CRED</button>
-          <button onclick="selectApp('Jupiter')" data-app="Jupiter" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Jupiter</button>
-          <button onclick="selectApp('Navi')" data-app="Navi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Navi</button>
-          <button onclick="selectApp('Slice')" data-app="Slice" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Slice SFB</button>
-          <button onclick="selectApp('Fi')" data-app="Fi" class="app-pill pill-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Fi Money</button>
-        </div>
-        <button onclick="toggleSyncModal(true)" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5">
-          <span>⚡ Connect Live Sheet / JSON</span>
+      <!-- 3-TAB NAVIGATION BAR -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/70">
+        <button onclick="switchTab('voc')" id="tabBtn-voc" class="nav-tab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition">
+          🧭 1. Brand Strategy & VoC Radar
+        </button>
+        <button onclick="switchTab('ads')" id="tabBtn-ads" class="nav-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition">
+          📣 2. Meta & Google Paid Ads Lab
+        </button>
+        <button onclick="switchTab('cards')" id="tabBtn-cards" class="nav-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5">
+          <span>💳 3. Credit Card PM Comparison</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">NEW</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
 
-    <!-- KPI SUMMARY STRIP -->
-    <section id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></section>
+    <!-- =================================================================== -->
+    <!-- TAB 1: DECLUTTERED BRAND STRATEGY & VoC RADAR                       -->
+    <!-- =================================================================== -->
+    <div id="tabView-voc" class="space-y-8">
+      <!-- KPI Strip -->
+      <section id="kpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></section>
 
-    <!-- MODULE 1: LIVE PLAY STORE FRICTION RADAR -->
-    <section class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Module 01 • Voice of Customer (Play Store)</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Fintech App Friction & Onboarding Drop-Off Radar</h2>
-        </div>
-        <p class="text-xs text-slate-400">Click any row in the scorecard to isolate that app's root-cause churn drivers</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Scorecard Table -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5 overflow-x-auto">
-          <h3 class="text-sm font-bold text-slate-200 mb-3">Competitor App Health Scorecard</h3>
+      <!-- Module 1: App Health & Root-Cause Friction -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 overflow-x-auto">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">VoC Scorecard</span>
+              <h2 class="text-base font-bold text-white">App Store Rating vs. Churn Drivers</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">Click row to filter</span>
+          </div>
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
                 <th class="py-2.5 pr-3">Fintech</th>
                 <th class="py-2.5 px-2">Rating</th>
-                <th class="py-2.5 px-2">Primary Friction Driver</th>
-                <th class="py-2.5 px-2 text-right">Negative Share</th>
-                <th class="py-2.5 pl-2 text-right">Status</th>
+                <th class="py-2.5 px-2">#1 Friction Cluster</th>
+                <th class="py-2.5 px-2 text-right">1★–3★ Share</th>
+                <th class="py-2.5 pl-2 text-right">2026 Posture</th>
               </tr>
             </thead>
-            <tbody id="scorecardBody" class="divide-y divide-slate-800/70"></tbody>
+            <tbody id="scorecardBody" class="divide-y divide-slate-800/60"></tbody>
           </table>
         </div>
 
-        <!-- Root-Cause Friction Breakdown -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <h3 class="text-sm font-bold text-slate-200 mb-1">Root-Cause Complaint Distribution</h3>
-            <p class="text-xs text-slate-400 mb-4" id="frictionSubtitle">Share of 1★–3★ reviews by friction cluster</p>
-            <div id="frictionBars" class="space-y-3.5"></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Complaint Breakdown</span>
+            <h3 class="text-base font-bold text-white" id="frictionTitle">Root-Cause Friction Mix</h3>
+            <div id="frictionBars" class="space-y-3 mt-4"></div>
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-800">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Verbatim Play Store VoC Evidence</span>
-            <div id="vocQuoteBox" class="mt-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 italic leading-relaxed"></div>
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Representative User Voice</span>
+            <p id="vocQuoteBox" class="mt-1.5 text-xs text-slate-300 italic bg-slate-950/80 p-3 rounded-xl border border-slate-800/80"></p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- MODULE 2: RELEASE CHANGELOGS, YOUTUBE CREATORS & LIFECYCLE EMAILS -->
-    <section class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Module 02 • Multi-Source Strategy Signals (100% Real Data)</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">App Store Releases, YouTube Creator Mix & Lifecycle Email Teardowns</h2>
+      <!-- Module 2: Concise Visual Strategy Cards (No Dense Changelog Dumps) -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2026 Strategic Synthesis</span>
+            <h2 class="text-lg font-bold text-white">Product Direction, Creator Positioning & Macro Signal</h2>
+          </div>
+          <span class="text-xs text-slate-400">Synthesized from Play Store, YouTube India & News RSS</span>
         </div>
-        <p class="text-xs text-slate-400">Comparing shipped product updates against unresolved user friction</p>
+        <div id="strategyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- Module 3: AI PMM Copilot -->
+      <section class="surface-card rounded-2xl p-6 border-indigo-500/30">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400">AI PMM Execution Copilot</span>
+            <h2 class="text-base sm:text-lg font-bold text-white">Generate Positioning & RBI-Compliant Recovery Copy</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="copilotAppSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-3 py-2 text-white">
+              <option value="CRED">CRED</option>
+              <option value="Jupiter">Jupiter</option>
+              <option value="Navi">Navi</option>
+              <option value="Slice">Slice SFB</option>
+              <option value="Fi">Fi Money</option>
+            </select>
+            <select id="copilotFrictionSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-3 py-2 text-white">
+              <option value="kyc">Re-KYC / Account Freeze</option>
+              <option value="fees">Hidden Fees / APR Shock</option>
+              <option value="rewards">Reward Devaluation</option>
+              <option value="payments">UPI / Refund Delay</option>
+            </select>
+            <button onclick="runCopilot()" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              ✨ Synthesize Playbook
+            </button>
+          </div>
+        </div>
+        <div id="copilotOutput" class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: META & GOOGLE PAID ADS LAB                                   -->
+    <!-- =================================================================== -->
+    <div id="tabView-ads" class="hidden space-y-8">
+      <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span><strong>India Ad Transparency Proxy:</strong> Uses active creative counts & ad run longevity (`daysLive`) from Meta Ad Library & Google Ads Transparency Center to benchmark channel mix and ROAS winners.</span>
+        <span class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">5 Visual Benchmarks</span>
       </div>
 
-      <div id="releaseCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- MODULE 3: AI PMM MESSAGING & RBI COMPLIANCE COPILOT -->
-    <section class="glass-card rounded-2xl p-6 border-blue-500/30">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Module 03 • Execution Agent</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white">AI PMM Messaging & RBI Compliance Guardrail Copilot</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Generates positioning hooks, 3-step recovery sequences, and RBI/ASCI compliance checks from live friction</p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-white">01. Active Ad Volume (Meta vs. Google)</h3>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span> Meta</span>
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Google</span>
+            </div>
+          </div>
+          <div id="adsVolumeChart" class="space-y-4"></div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <select id="copilotAppSelect" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500">
-            <option value="CRED">Target: CRED</option>
-            <option value="Jupiter">Target: Jupiter</option>
-            <option value="Navi">Target: Navi</option>
-            <option value="Slice">Target: Slice SFB</option>
-            <option value="Fi">Target: Fi Money</option>
-          </select>
-          <select id="copilotFrictionSelect" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500">
-            <option value="kyc">Friction: KYC / Re-KYC Freeze</option>
-            <option value="fees">Friction: Hidden Fees / APR Shock</option>
-            <option value="rewards">Friction: Reward Devaluation / Fatigue</option>
-            <option value="payments">Friction: UPI / Refund Settlement Delay</option>
-          </select>
-          <button onclick="runCopilot()" id="copilotBtn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition">
-            ✨ Generate GTM & Copy Playbook
-          </button>
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-white">02. Creative Format Split</h3>
+            <div class="flex items-center gap-2.5 text-[11px]">
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span> Video</span>
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span> Static</span>
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span> Search</span>
+            </div>
+          </div>
+          <div id="adsFormatChart" class="space-y-4"></div>
         </div>
       </div>
 
-      <!-- Optional Live Gemini API Key Bar -->
-      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/70 p-3 rounded-xl border border-slate-800/90">
-        <div class="text-xs text-slate-400">
-          <span class="text-slate-200 font-semibold">Agent Engine:</span> Works instantly with built-in BFSI strategy models, or paste a free <a href="https://aistudio.google.com" target="_blank" class="text-blue-400 underline">Google AI Studio</a> key for live <code class="text-amber-300">gemini-3.5-flash-lite</code> synthesis.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-bold text-white">03. Dominant Persuasion Angles</h3>
+          <div id="adsHookChart" class="space-y-3.5"></div>
         </div>
-        <input id="geminiKeyInput" type="password" placeholder="Optional: Paste Gemini API Key (AIza...)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-blue-500" />
+
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="text-sm sm:text-base font-bold text-white mb-3">04. Paid Ad Promise vs. Play Store Reality</h3>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase">
+                <th class="py-2 pr-3">Brand</th>
+                <th class="py-2 px-2">Top Ad Claim</th>
+                <th class="py-2 px-2">#1 VoC Friction</th>
+                <th class="py-2 pl-2 text-right">Gap Risk</th>
+              </tr>
+            </thead>
+            <tbody id="promiseVsRealityBody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Copilot Output Grid -->
-      <div id="copilotOutput" class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
-    </section>
+      <div class="surface-card rounded-2xl p-5 overflow-x-auto">
+        <h3 class="text-sm sm:text-base font-bold text-white mb-3">05. Evergreen Winner Ads Swipe File (Sorted by Longevity)</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+              <th class="py-2.5 pr-3">Brand</th>
+              <th class="py-2.5 px-2">Surface & Format</th>
+              <th class="py-2.5 px-2">Winning Copy Hook</th>
+              <th class="py-2.5 px-2">Funnel</th>
+              <th class="py-2.5 pl-2 text-right">Days Live</th>
+            </tr>
+          </thead>
+          <tbody id="evergreenAdsBody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CREDIT CARD PM BENCHMARK & CATEGORY COMPARISON LAB           -->
+    <!-- =================================================================== -->
+    <div id="tabView-cards" class="hidden space-y-7">
+
+      <!-- Top Control Bar: Category Sub-Tabs + Annual Spend Simulator -->
+      <div class="surface-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">India Credit Card Economics • Banks & Fintechs</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">Top 5 Credit Cards by Spend Category & Fee-Waiver ROI</h2>
+          </div>
+
+          <!-- Interactive Annual Spend Toggle -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-950/90 p-2 rounded-xl border border-slate-800">
+            <span class="text-[11px] font-bold text-slate-400 px-1">Your Annual Spend:</span>
+            <button onclick="setSpendTier(150000)" data-spend="150000" class="spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 transition">&lt; ₹2L</button>
+            <button onclick="setSpendTier(350000)" data-spend="350000" class="spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 transition">₹2L – ₹5L</button>
+            <button onclick="setSpendTier(750000)" data-spend="750000" class="spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 transition">₹5L – ₹10L</button>
+            <button onclick="setSpendTier(1100000)" data-spend="1100000" class="spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">₹10L+ (Unlock Waivers)</button>
+          </div>
+        </div>
+
+        <!-- Category Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+          <button onclick="selectCardCategory('overall')" id="catBtn-overall" class="cat-tab-active px-4 py-2 rounded-xl text-xs sm:text-sm border transition">🏆 Overall Best (All-Rounders)</button>
+          <button onclick="selectCardCategory('travel')" id="catBtn-travel" class="cat-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">✈️ Travel & Air Miles</button>
+          <button onclick="selectCardCategory('food')" id="catBtn-food" class="cat-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">🍔 Food & Dining</button>
+          <button onclick="selectCardCategory('grocery')" id="catBtn-grocery" class="cat-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">🛒 Grocery & Quick-Commerce</button>
+          <button onclick="selectCardCategory('ecommerce')" id="catBtn-ecommerce" class="cat-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">🛍️ E-Commerce & UPI</button>
+        </div>
+      </div>
+
+      <!-- Visual Card Deck (Top 5 Cards with Card Artwork, USP, Fee-Waiver Math & When to Get) -->
+      <div id="cardDeckGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Category-Specific PM Feature Comparison Table -->
+      <div class="surface-card rounded-2xl p-5 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">PM Feature & Unit-Economics Matrix</span>
+            <h3 class="text-base font-bold text-white" id="cardMatrixTitle">Category Feature & Waiver Benchmark</h3>
+          </div>
+          <span class="text-xs text-slate-400">Auto-evaluates waiver status against your selected annual spend tier</span>
+        </div>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead id="cardMatrixHead"></thead>
+          <tbody id="cardMatrixBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+
+    </div>
 
   </main>
 
@@ -165,127 +297,112 @@
   <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Connect Automated Google Sheet / JSON Feed</h3>
+        <h3 class="text-base font-bold text-white">Connect Automated GitHub JSON Feed</h3>
         <button onclick="toggleSyncModal(false)" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
       <p class="text-xs text-slate-400 leading-relaxed">
-        Paste a published <strong>Google Sheet JSON/CSV endpoint</strong> or <strong>GitHub Raw JSON URL</strong> updated by your weekly Apify Play Store scraper & Gmail Apps Script. Your URL is saved locally in your browser.
+        Paste your <strong>GitHub Raw JSON URL</strong> updated weekly by your Python + Apify + Gemini pipeline (syncs both Fintech VoC/Ads and Credit Card benchmarks).
       </p>
-      <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1">Live JSON Feed URL</label>
-        <input id="liveFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/yourname/repo/main/fintech_feed.json" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500" />
-      </div>
-      <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[11px] text-slate-400 font-mono overflow-x-auto">
-        Expected JSON keys: { "lastUpdated": "YYYY-MM-DD", "apps": [ { "name": "CRED", "rating": 4.5, ... } ] }
-      </div>
+      <input id="liveFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/yourname/repo/main/fintech_feed.json" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="resetDefaultData()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Reset Default</button>
-        <button onclick="saveAndSyncFeed()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Save & Sync Now</button>
+        <button onclick="resetDefaultData()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Reset Default</button>
+        <button onclick="saveAndSyncFeed()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">Save & Sync Now</button>
       </div>
     </div>
   </div>
 
   <script>
     const DEFAULT_DATA = {
-      lastUpdated: "Dec 2026 (Play Store + YouTube + Email Archives)",
+      lastUpdated: "Dec 2026 (Live Multi-Source Benchmark)",
       apps: [
         {
           name: "CRED",
-          tagline: "Credit Card Rewards, UPI & CRED Flash BNPL",
+          tagline: "Affluent Credit Card Ecosystem & RuPay UPI",
           rating: 4.5,
           negShare: "18.4%",
-          topFriction: "Reward Fatigue & CRED Cash Refund Delays",
-          status: "High Engagement / Reward Fatigue",
+          topFriction: "Reward Fatigue & Cash Refund Delays",
+          status: "Monetization Pivot",
           statusColor: "amber",
-          releaseDate: "Dec 1, 2026",
-          versionBadge: "v4.18 • Play Store",
-          shippedFeatures: [
-            "CRED Flash merchant BNPL checkout expansion",
-            "Automated hidden-charge & duplicate-spend card audit",
-            "Rent & education card-to-bank transfer rails"
-          ],
-          uiMockup: {
-            accent: "from-zinc-900 to-neutral-800 border-amber-500/40",
-            badge: "CRED STATEMENT AUDIT",
-            headline: "₹1,420 in Hidden Card Fees Flagged",
-            sub: "Auto-detected forex markup & late fee waivers across 3 linked cards."
+          strategyPill: "Shifting from coin-burn gamification to high-margin merchant BNPL (CRED Flash) and automated statement-fee audits.",
+          uiSpotlight: {
+            accent: "from-zinc-900 to-stone-900 border-amber-500/40",
+            badge: "STATEMENT HYGIENE + BNPL",
+            headline: "Automated Hidden-Fee Detection & CRED Flash",
+            sub: "Retains affluent multi-card users via utility & statement auditing."
           },
-          unresolvedGap: "Shipped statement audit tools, yet 1★ reviews cite repetitive jackpots and 7-day CRED Cash refund delays.",
-          youtubeIntel: "High authority podcast & business breakdown presence; creator focus shifting from coin giveaways to RuPay UPI & statement hygiene.",
-          emailTeardown: "Curiosity-gap subject lines ('We spotted a hidden charge on your card statement') driving 2x open rates vs. generic cashback blasts.",
-          vocQuote: "“Love the UI and statement breakdown, but coins feel useless now and my failed CRED Cash refund took 8 days to reflect.” — Play Store 2★",
-          frictionBreakdown: {
-            "Reward Devaluation / Fatigue": 38,
-            "UPI / Refund Settlement Delay": 27,
-            "Hidden Fees / APR Shock": 18,
-            "KYC / Re-KYC Freeze": 9,
-            "Support Escalation": 8
+          unresolvedGap: "Strong statement intelligence, but 1★ reviews flag repetitive jackpots and slow CRED Cash reversals.",
+          youtubeIntel: "Podcasts & business breakdowns; creators spotlight RuPay credit-on-UPI & statement tracking.",
+          newsPulse: "Focus on RuPay UPI monetization and rationalized rent-payment fee structures.",
+          vocQuote: "“Statement breakdown is super clean, but coins feel diluted and failed CRED Cash refunds take too long.”",
+          frictionBreakdown: { "Reward Devaluation": 38, "Refund / UPI Delay": 27, "Fee / APR Shock": 18, "Re-KYC Friction": 9, "Support Loop": 8 },
+          adsData: {
+            metaActive: 112, googleActive: 64, formats: { video: 58, image: 30, text: 12 },
+            topAdPromise: "Uncover Hidden Credit Card Fees in 10 Seconds", disconnectRisk: "Medium",
+            hooks: { "Trust & Statement Hygiene": 42, "Status / Members-Only": 31, "Zero-Fee / Cashback": 18, "Speed / Instant": 9 },
+            evergreenAds: [
+              { platform: "Instagram Reels", format: "Video (15s)", headline: "Your card statement hides 4 silent fees. Spot them in 10s on CRED.", funnel: "App Install", daysLive: 84 },
+              { platform: "YouTube In-Stream", format: "Video (30s)", headline: "Link your RuPay Credit Card on CRED UPI for instant merchant scan & pay.", funnel: "UPI Deep Link", daysLive: 61 }
+            ]
           }
         },
         {
           name: "Jupiter",
-          tagline: "Digital Banking, Pots, Mutual Funds & Edge+ RuPay Card",
+          tagline: "Salary Neobank, Pots & Unbundled Direct Mutual Funds",
           rating: 4.4,
           negShare: "22.1%",
-          topFriction: "Re-KYC Account Freezes & Support Loops",
-          status: "Product Expansion / KYC Friction",
+          topFriction: "Re-KYC Account Freezes & Bot Support",
+          status: "Wealth Unbundling",
           statusColor: "rose",
-          releaseDate: "Nov 19, 2026",
-          versionBadge: "v3.42 • Play Store",
-          shippedFeatures: [
-            "Unbundled 0-commission Direct Mutual Funds (no bank account needed)",
-            "Jupiter+ subscription (boosted Jewels on Pots, bills & travel)",
-            "Edge+ CSB RuPay Credit Card UPI integration"
-          ],
-          uiMockup: {
+          strategyPill: "Unbundling 0% commission Direct Mutual Funds to acquire investors without requiring a Jupiter bank account first.",
+          uiSpotlight: {
             accent: "from-orange-950/90 to-slate-900 border-orange-500/40",
-            badge: "JUPITER+ & DIRECT MF",
-            headline: "0% Commission Direct Funds — Now Open to All",
-            sub: "Invest without opening a Jupiter Savings Account + earn 2X Jewels."
+            badge: "JUPITER+ & OPEN DIRECT MF",
+            headline: "0% Commission Direct Funds + Edge+ RuPay Card",
+            sub: "Drives higher ARPU via Jupiter+ subscription & wealth cross-sell."
           },
-          unresolvedGap: "Unbundling Mutual Funds lowers top-of-funnel friction, but sudden Re-KYC debit freezes remain the #1 1★ churn trigger.",
-          youtubeIntel: "69 tracked creator integrations (~5/mo); 82% of spend concentrated in mid-tier (50K–250K subs) Finance & DIY channels.",
-          emailTeardown: "Habit-forming weekly 'Pots Auto-Save' progress digests + Jupiter+ upgrade nudges triggered on salary credit dates.",
-          vocQuote: "“Pots and MF tracking are great, but my account was frozen for Re-KYC with zero human escalation for 5 days.” — Play Store 1★",
-          frictionBreakdown: {
-            "KYC / Re-KYC Freeze": 41,
-            "Support Escalation": 24,
-            "Hidden Fees / APR Shock": 15,
-            "UPI / Refund Settlement Delay": 12,
-            "Reward Devaluation / Fatigue": 8
+          unresolvedGap: "Lowered wealth onboarding friction, yet sudden Re-KYC debit freezes remain the #1 churn driver.",
+          youtubeIntel: "Finfluencer reels targeting first-salary users on Pots auto-save & direct MF switching.",
+          newsPulse: "Expanding wealth AUM & co-branded RuPay credit card distribution for positive unit economics.",
+          vocQuote: "“Pots and MF tracking are great, but sudden Re-KYC freeze with slow human support is frustrating.”",
+          frictionBreakdown: { "Re-KYC Friction": 41, "Support Loop": 24, "Fee / APR Shock": 15, "Refund / UPI Delay": 12, "Reward Devaluation": 8 },
+          adsData: {
+            metaActive: 86, googleActive: 52, formats: { video: 46, image: 38, text: 16 },
+            topAdPromise: "0% Commission Direct Mutual Funds — No Bank Account Needed", disconnectRisk: "High",
+            hooks: { "Zero-Fee / Cashback": 46, "Speed / Instant": 24, "Trust & Statement Hygiene": 20, "Status / Members-Only": 10 },
+            evergreenAds: [
+              { platform: "Meta (FB + IG)", format: "Carousel", headline: "Stop losing 1.5% in regular MF commissions. Switch to Direct MF on Jupiter.", funnel: "Wealth Web", daysLive: 73 },
+              { platform: "Google Search", format: "Search Text", headline: "Edge+ RuPay Credit Card — Lifetime Free UPI Card with 2% Cashback", funnel: "Card Page", daysLive: 54 }
+            ]
           }
         },
         {
           name: "Navi",
-          tagline: "Instant Loans, UPI Lite, Index Funds & Health Insurance",
+          tagline: "Full-Stack Credit, UPI Lite, Index Funds & Health Cover",
           rating: 4.3,
           negShare: "24.6%",
-          topFriction: "Processing Fee Shock & Aggressive Collections",
-          status: "Full-Stack Diversification",
+          topFriction: "Loan Processing Fee & APR Surprises",
+          status: "Multi-Product Scale",
           statusColor: "blue",
-          releaseDate: "Dec 2, 2026",
-          versionBadge: "v5.11 • Play Store",
-          shippedFeatures: [
-            "20-minute cashless Health Insurance claim settlement promise",
-            "Zero-commission BSE Sensex & Nifty Direct Index Funds",
-            "UPI Lite instant PIN-less small-ticket payments"
-          ],
-          uiMockup: {
+          strategyPill: "Using high-frequency UPI Lite & passive index SIPs as low-CAC funnels to cross-sell personal loans and health policies.",
+          uiSpotlight: {
             accent: "from-emerald-950/90 to-slate-900 border-emerald-500/40",
-            badge: "NAVI HEALTH & INDEX",
-            headline: "20-Min Cashless Claim Approval",
-            sub: "Zero-paperwork health cover + ₹100 SIP in direct index funds."
+            badge: "20-MIN HEALTH CLAIMS + INDEX",
+            headline: "Cashless Health Approval in 20 Mins + ₹100 Index SIP",
+            sub: "High-trust insurance speed paired with top-5 UPI transaction volume."
           },
-          unresolvedGap: "Rapidly cross-selling Health & MF via UPI, but Personal Loan borrowers cite APR/processing fee surprises post-KYC.",
-          youtubeIntel: "Heavy performance-led creator integrations emphasizing 'zero paperwork in 5 minutes' and low-cost index investing.",
-          emailTeardown: "Pre-approved limit urgency flows ('Your ₹2.5L limit expires tonight — 0% foreclosure') paired with KFS fee breakdown links.",
-          vocQuote: "“UPI and Mutual Fund SIPs work smoothly, but loan processing fee was higher than shown on the initial banner.” — Play Store 2★",
-          frictionBreakdown: {
-            "Hidden Fees / APR Shock": 39,
-            "KYC / Re-KYC Freeze": 22,
-            "Support Escalation": 19,
-            "UPI / Refund Settlement Delay": 12,
-            "Reward Devaluation / Fatigue": 8
+          unresolvedGap: "UPI & MF experiences rate high, while loan borrowers cite upfront APR/processing-fee clarity gaps.",
+          youtubeIntel: "Performance creator integrations highlighting zero-paperwork loans and low-cost Nifty/Sensex funds.",
+          newsPulse: "Consolidating top-5 UPI app share while scaling retail health insurance and passive AMC AUM.",
+          vocQuote: "“UPI and index SIPs are seamless, but final loan processing charges felt higher than the teaser banner.”",
+          frictionBreakdown: { "Fee / APR Shock": 39, "Re-KYC Friction": 22, "Support Loop": 19, "Refund / UPI Delay": 12, "Reward Devaluation": 8 },
+          adsData: {
+            metaActive: 134, googleActive: 148, formats: { video: 35, image: 31, text: 34 },
+            topAdPromise: "Instant Cash Loan up to ₹20 Lakh in 5 Mins — Zero Paperwork", disconnectRisk: "High",
+            hooks: { "Speed / Instant": 51, "Zero-Fee / Cashback": 28, "Trust & Statement Hygiene": 15, "Status / Members-Only": 6 },
+            evergreenAds: [
+              { platform: "Google Search", format: "Search Text", headline: "Navi Instant Personal Loan — 100% Paperless Disbursal in 5 Minutes", funnel: "Loan App", daysLive: 112 },
+              { platform: "YouTube & Meta", format: "Video (20s)", headline: "Cashless Health Insurance claims approved in 20 minutes. Plans from ₹240/mo.", funnel: "Health Quote", daysLive: 68 }
+            ]
           }
         },
         {
@@ -293,308 +410,651 @@
           tagline: "Slice Small Finance Bank • Repo-Linked Savings & UPI Card",
           rating: 4.4,
           negShare: "17.9%",
-          topFriction: "Credit Line Re-Underwriting & Limit Cuts",
-          status: "SFB Banking Pivot Winner",
+          topFriction: "Legacy BNPL Credit Limit Re-Underwriting",
+          status: "SFB Deposit Winner",
           statusColor: "emerald",
-          releaseDate: "Dec 1, 2026",
-          versionBadge: "v6.04 • Slice SFB",
-          shippedFeatures: [
-            "Daily interest credited at 100% of RBI Repo Rate",
-            "Fixed Deposits up to 7.75% p.a. + Zero-fee MSME current accounts",
-            "Lifetime Free UPI Credit Card (up to 3% cashback + slice in 3)"
-          ],
-          uiMockup: {
+          strategyPill: "Leveraging its Small Finance Bank license to attract low-cost retail deposits via daily interest pegged at 100% of RBI Repo Rate.",
+          uiSpotlight: {
             accent: "from-purple-950/90 to-slate-900 border-purple-500/40",
             badge: "SLICE SMALL FINANCE BANK",
-            headline: "Daily Interest @ 100% RBI Repo Rate",
-            sub: "Credited every morning + Lifetime Free UPI Credit Card."
+            headline: "Daily Interest @ 100% RBI Repo Rate + LTF UPI Card",
+            sub: "Morning interest credits create daily organic app-open loops."
           },
-          unresolvedGap: "SFB banking transition drove massive deposit adoption, though legacy BNPL users report strict credit limit resets.",
-          youtubeIntel: "Viral creator wave (53K–419K+ views per review) highlighting Zero-Balance SFB Savings + LTF RuPay UPI Card combo.",
-          emailTeardown: "Transactional 'Daily Interest Credited' morning alerts creating daily app-open habit loops without promotional fatigue.",
-          vocQuote: "“Getting daily repo-rate interest directly in savings is unmatched, though my old slice borrow limit got reduced after SFB migration.” — Play Store 3★",
-          frictionBreakdown: {
-            "Hidden Fees / APR Shock": 29,
-            "KYC / Re-KYC Freeze": 26,
-            "UPI / Refund Settlement Delay": 21,
-            "Reward Devaluation / Fatigue": 14,
-            "Support Escalation": 10
+          unresolvedGap: "Banking transition won strong deposit love, though legacy slice-borrow users faced strict credit line resets.",
+          youtubeIntel: "Viral organic creator reviews (50K–420K views) praising Zero-Balance SFB Savings + LTF RuPay Card.",
+          newsPulse: "Post-NESFB merger deposit growth; scaling retail CASA and MSME current accounts.",
+          vocQuote: "“Daily repo-rate interest in savings is unbeatable, though my older credit line got cut after bank migration.”",
+          frictionBreakdown: { "Fee / APR Shock": 29, "Re-KYC Friction": 26, "Refund / UPI Delay": 21, "Reward Devaluation": 14, "Support Loop": 10 },
+          adsData: {
+            metaActive: 145, googleActive: 78, formats: { video: 62, image: 26, text: 12 },
+            topAdPromise: "Earn 100% of RBI Repo Rate Daily in Your Slice Savings Account", disconnectRisk: "Low",
+            hooks: { "Zero-Fee / Cashback": 44, "Trust & Statement Hygiene": 29, "Speed / Instant": 19, "Status / Members-Only": 8 },
+            evergreenAds: [
+              { platform: "Instagram Reels", format: "Video (15s)", headline: "Get 100% RBI Repo Rate interest credited every morning in Slice SFB.", funnel: "SFB Account", daysLive: 91 },
+              { platform: "Meta (FB + IG)", format: "Image", headline: "Zero-Balance Small Finance Bank Account + Lifetime Free UPI Credit Card.", funnel: "App Install", daysLive: 64 }
+            ]
           }
         },
         {
           name: "Fi",
-          tagline: "Personal Finance Aggregator & AI Money Management Pivot",
+          tagline: "Multi-Bank AI Money Manager & Enterprise Intelligence",
           rating: 4.1,
           negShare: "28.3%",
-          topFriction: "Federal Bank Co-Brand Exit & Fi-Points Sunset",
-          status: "2026 Strategic Pivot",
+          topFriction: "Co-Brand Account Migration & Points Sunset",
+          status: "AI / B2B Pivot",
           statusColor: "amber",
-          releaseDate: "Nov 2026",
-          versionBadge: "v3.90 • Play Store",
-          shippedFeatures: [
-            "Multi-bank Account Aggregator net-worth & spend analytics",
-            "Transitioned co-branded banking accounts to Federal Bank FedMobile",
-            "Expanded B2B AI enterprise intelligence stack"
-          ],
-          uiMockup: {
+          strategyPill: "Pivoting away from subsidized co-branded savings accounts toward Account-Aggregator wealth tracking and B2B AI.",
+          uiSpotlight: {
             accent: "from-teal-950/90 to-slate-900 border-teal-500/40",
-            badge: "FI MONEY • MULTI-BANK AI",
-            headline: "All Your Bank Accounts & Mutual Funds in 1 View",
-            sub: "AI-powered cashflow tracking & automated expense categorization."
+            badge: "MULTI-BANK AI AGGREGATOR",
+            headline: "Unified Net-Worth & Cashflow Intelligence",
+            sub: "Tracks external bank accounts & mutual funds without balance sheet drag."
           },
-          unresolvedGap: "Sunsetting Fi-Points and migrating banking services caused sharp rating turbulence among legacy neobank users.",
-          youtubeIntel: "Shifted away from mass B2C neobank sponsorships toward organic personal-finance & wealth-tracking mentions.",
-          emailTeardown: "Regulatory transition & account-migration clarity sequences guiding users on Federal Bank continuity.",
-          vocQuote: "“Loved Fi-Points and zero-forex debit earlier; still adjusting after the Federal Bank app migration.” — Play Store 2★",
-          frictionBreakdown: {
-            "Reward Devaluation / Fatigue": 36,
-            "Support Escalation": 28,
-            "KYC / Re-KYC Freeze": 18,
-            "UPI / Refund Settlement Delay": 11,
-            "Hidden Fees / APR Shock": 7
+          unresolvedGap: "Sunsetting Fi-Points and migrating banking services caused temporary rating turbulence among legacy users.",
+          youtubeIntel: "Reduced paid neobank creator spend; organic mentions center on multi-bank net-worth tracking.",
+          newsPulse: "Strategic shift from consumer neobank acquisition to AI software and wealth aggregation.",
+          vocQuote: "“Loved Fi-Points earlier; still adjusting to the Federal Bank transition and new app structure.”",
+          frictionBreakdown: { "Reward Devaluation": 36, "Support Loop": 28, "Re-KYC Friction": 18, "Refund / UPI Delay": 11, "Fee / APR Shock": 7 },
+          adsData: {
+            metaActive: 28, googleActive: 34, formats: { video: 22, image: 44, text: 34 },
+            topAdPromise: "Track Every Bank Account, Mutual Fund & Card in One AI App", disconnectRisk: "Medium",
+            hooks: { "Trust & Statement Hygiene": 48, "Zero-Fee / Cashback": 25, "Speed / Instant": 17, "Status / Members-Only": 10 },
+            evergreenAds: [
+              { platform: "Google Search", format: "Search Text", headline: "Fi Money — Net Worth Tracker & Multi-Bank Spend Analyzer", funnel: "Web / App", daysLive: 49 },
+              { platform: "Meta (FB + IG)", format: "Image", headline: "Connect all your bank accounts securely via RBI Account Aggregator.", funnel: "App Install", daysLive: 42 }
+            ]
           }
         }
-      ]
+      ],
+      creditCards: {
+        overall: [
+          {
+            rank: 1, name: "HDFC Infinia Metal", issuer: "HDFC Bank", type: "Super-Premium All-Rounder",
+            cardGradient: "from-slate-900 via-zinc-800 to-amber-950 border-amber-500/50",
+            annualFee: 12500, waiverSpend: 1000000, headlineRate: "3.3% Base • Up to 16.5%–33% SmartBuy",
+            usp: "Unmatched 1:1 flight/hotel redemption on SmartBuy + unlimited global Priority Pass for primary & add-on holders.",
+            whenToGet: "Get if annual spend crosses ₹10L (fee waived) or if you redeem points on SmartBuy flights/Accor where 12,500 renewal points offset the fee.",
+            metrics: { baseYield: "3.33%", acceleratedCap: "15,000 pts/mo", loungeQuota: "Unlimited Domestic + Intl", forexMarkup: "2.0% + GST" }
+          },
+          {
+            rank: 2, name: "SBI Cashback Card", issuer: "SBI Card", type: "Pure Online Cashback King",
+            cardGradient: "from-blue-950 via-indigo-900 to-slate-900 border-blue-400/50",
+            annualFee: 999, waiverSpend: 200000, headlineRate: "5% Direct Statement Cashback Online",
+            usp: "Zero merchant restrictions across online spends (up to ₹5,000/cycle cap) with automatic statement credit—no point conversion math.",
+            whenToGet: "Ideal if you spend ₹17K+/month online across varied websites; ₹2L annual spend waives the ₹999 fee effortlessly.",
+            metrics: { baseYield: "5% Online / 1% Offline", acceleratedCap: "₹5,000 / cycle", loungeQuota: "None (Pure Cashback)", forexMarkup: "3.5% + GST" }
+          },
+          {
+            rank: 3, name: "HDFC Regalia Gold", issuer: "HDFC Bank", type: "Upper-Mid Lifestyle & Travel",
+            cardGradient: "from-amber-900 via-yellow-900/80 to-stone-900 border-amber-400/50",
+            annualFee: 2500, waiverSpend: 400000, headlineRate: "2.6% Base • 13.3% Myntra/Nykaa/M&S",
+            usp: "5X rewards on Myntra, Nykaa, Marks & Spencer, and Reliance Digital plus complimentary Swiggy One & MMT Black Gold.",
+            whenToGet: "Best stepping-stone card for ₹4L–₹8L annual spenders—unlocks ₹5,000 flight vouchers at ₹5L and ₹7.5L milestones.",
+            metrics: { baseYield: "2.66% (SmartBuy)", acceleratedCap: "5,000 pts/mo", loungeQuota: "12 Dom + 6 Intl / yr", forexMarkup: "2.0% + GST" }
+          },
+          {
+            rank: 4, name: "Axis SuperMoney RuPay", issuer: "Axis Bank × Super.money", type: "Fintech UPI Daily Driver",
+            cardGradient: "from-emerald-950 via-teal-900 to-slate-900 border-emerald-400/50",
+            annualFee: 0, waiverSpend: 0, headlineRate: "3% Cashback on UPI • Lifetime Free",
+            usp: "Co-branded Flipkart/Super.money RuPay card giving flat 3% cashback on eligible UPI merchant scans with zero annual fee.",
+            whenToGet: "Must-have Lifetime Free companion card for daily UPI merchant QR payments where Visa/Mastercard swipe machines aren't available.",
+            metrics: { baseYield: "3% UPI / 1% Other", acceleratedCap: "₹500 / mo", loungeQuota: "None (LTF UPI Focus)", forexMarkup: "3.5% + GST" }
+          },
+          {
+            rank: 5, name: "HSBC Live+ Credit Card", issuer: "HSBC India", type: "Urban Everyday Multi-Category",
+            cardGradient: "from-rose-950 via-red-900/80 to-slate-900 border-rose-400/50",
+            annualFee: 999, waiverSpend: 200000, headlineRate: "10% Dining, Food, Grocery & Utilities",
+            usp: "Platform-agnostic 10% cashback across Zomato, Swiggy, Blinkit, offline dining, and groceries plus 1.5% unlimited base rate.",
+            whenToGet: "High ROI for metro households spending ₹10K–₹12K/month combined on food, groceries, and dining; fee waived at ₹2L spend.",
+            metrics: { baseYield: "10% Cat / 1.5% Base", acceleratedCap: "₹1,200 / mo", loungeQuota: "2 Dom + 1 Intl / yr", forexMarkup: "3.5% + GST" }
+          }
+        ],
+        travel: [
+          {
+            rank: 1, name: "HSBC TravelOne", issuer: "HSBC India", type: "Airline-Agnostic Miles & Portal",
+            cardGradient: "from-red-950 via-slate-900 to-zinc-900 border-red-500/50",
+            annualFee: 4999, waiverSpend: 1000000, headlineRate: "4% Travel • Up to 12X Portal • 1:1 Miles",
+            usp: "4 pts/₹100 on flights, aggregators & forex with 1:1 partner airline/hotel transfers plus 10,000 bonus points at ₹12L spend.",
+            whenToGet: "Optimal when annual spend hits ₹10L+ (waives ₹4,999 fee) and you book across aggregators (MakeMyTrip/Yatra/Cleartrip) rather than one airline.",
+            metrics: { transferRatio: "1:1 Airline/Hotel", loungeQuota: "6 Dom + 4 Intl / yr", forexMarkup: "3.5% (4% Travel Earn)", milestoneBonus: "10K pts @ ₹12L" }
+          },
+          {
+            rank: 2, name: "Axis Atlas Credit Card", issuer: "Axis Bank", type: "High-Velocity Air Miles",
+            cardGradient: "from-purple-950 via-fuchsia-950 to-slate-900 border-purple-400/50",
+            annualFee: 5000, waiverSpend: 0, headlineRate: "10% Effective Value on Direct Airlines/Hotels",
+            usp: "Earns 5 EDGE Miles/₹100 on direct airline & hotel bookings (up to ₹2L/mo), converting 1:2 into partner airline miles.",
+            whenToGet: "No fee waiver, so get it ONLY if you spend ₹3L+ annually on direct flights/hotels where 10% mile conversion easily beats the ₹5,000 fee.",
+            metrics: { transferRatio: "1 EDGE = 2 Miles", loungeQuota: "Up to 18 Dom + 12 Intl", forexMarkup: "3.5% + GST", milestoneBonus: "Up to 5,000 Miles" }
+          },
+          {
+            rank: 3, name: "Federal Scapia Card", issuer: "Federal Bank × Scapia", type: "Zero-Forex Fintech Travel",
+            cardGradient: "from-orange-950 via-amber-900/80 to-slate-900 border-orange-400/50",
+            annualFee: 0, waiverSpend: 0, headlineRate: "0% Forex Markup • Unlimited Dom Lounge",
+            usp: "Lifetime free fintech card offering zero forex markup on international swipes and unlimited domestic airport lounge access (spend-linked).",
+            whenToGet: "Best zero-fee backup card for international trips (saves ~4.13% incl. GST vs standard cards) without paying ₹5,000+ annual fees.",
+            metrics: { transferRatio: "20% Scapia Coins (App)", loungeQuota: "Unlimited Dom (₹10K/mo)", forexMarkup: "0.0% (Zero Markup)", milestoneBonus: "Lifetime Free" }
+          },
+          {
+            rank: 4, name: "HDFC Infinia Metal", issuer: "HDFC Bank", type: "Luxury Global Concierge",
+            cardGradient: "from-slate-900 via-zinc-800 to-amber-950 border-amber-500/50",
+            annualFee: 12500, waiverSpend: 1000000, headlineRate: "16.5% Flights • 33% Hotels (SmartBuy)",
+            usp: "Unlimited global Priority Pass visits for primary + add-on family cards, Club Marriott membership, and 2% low forex markup.",
+            whenToGet: "Invite-only flagship: unbeatable if you qualify via ₹18L+ relationship/salary and spend ₹10L+ yearly for full fee waiver.",
+            metrics: { transferRatio: "1:1 SmartBuy / Partners", loungeQuota: "Unlimited Global + Add-on", forexMarkup: "2.0% + GST", milestoneBonus: "12.5K Renewal Pts" }
+          },
+          {
+            rank: 5, name: "Adani One ICICI Signature", issuer: "ICICI Bank × Adani One", type: "Airport Transit & Porter VIP",
+            cardGradient: "from-sky-950 via-blue-900 to-slate-900 border-sky-400/50",
+            annualFee: 5000, waiverSpend: 600000, headlineRate: "7% Adani Ecosystem • Pranaam Meet & Greet",
+            usp: "Includes complimentary Pranaam airport meet-and-greet, 8 porter services, valet parking, and 7% rewards across Adani airports.",
+            whenToGet: "Tailor-made if you frequently fly through Mumbai, Ahmedabad, Lucknow, or Jaipur airports and spend ₹6L/year for fee waiver.",
+            metrics: { transferRatio: "1 Pt = ₹1 Adani One", loungeQuota: "4 Dom/Qtr + 2 Intl/yr", forexMarkup: "1.5% + GST", milestoneBonus: "Pranaam @ ₹3L" }
+          }
+        ],
+        food: [
+          {
+            rank: 1, name: "HSBC Live+ Credit Card", issuer: "HSBC India", type: "All-App & Offline Dining Winner",
+            cardGradient: "from-rose-950 via-red-900 to-slate-900 border-rose-400/50",
+            annualFee: 999, waiverSpend: 200000, headlineRate: "10% Cashback on Zomato, Swiggy & Dining",
+            usp: "Works across BOTH Zomato and Swiggy plus physical restaurants (up to ₹1,200/mo combined cap) + 15% Live+ dining discounts.",
+            whenToGet: "Pick this over co-branded cards if your household splits food orders between Zomato, Swiggy, and weekend restaurant dining.",
+            metrics: { cashbackRate: "10% All Food/Dining", monthlyCap: "₹1,200 / mo", platformLock: "None (All Apps + POS)", extraPerk: "15% Partner Dining" }
+          },
+          {
+            rank: 2, name: "Swiggy BLCK HDFC Card", issuer: "HDFC Bank × Swiggy", type: "Swiggy Power-User Co-Brand",
+            cardGradient: "from-orange-950 via-orange-800 to-stone-900 border-orange-400/50",
+            annualFee: 1000, waiverSpend: 200000, headlineRate: "10% on Swiggy Food, Instamart & Dineout",
+            usp: "Higher ₹1,500/cycle cashback cap on Swiggy orders (min ₹249) plus 5% on major online shopping apps and 3 months Swiggy One.",
+            whenToGet: "Higher ceiling than HSBC Live+ if your Swiggy + Dineout spend exceeds ₹12,000/month and you spend ₹2L/yr for fee waiver.",
+            metrics: { cashbackRate: "10% Swiggy / 5% Online", monthlyCap: "₹1,500 / cycle", platformLock: "Swiggy Ecosystem", extraPerk: "Swiggy One 3-Mo" }
+          },
+          {
+            rank: 3, name: "IndusInd EazyDiner Platinum", issuer: "IndusInd × EazyDiner", type: "Fine-Dining & PayEazy",
+            cardGradient: "from-amber-950 via-stone-900 to-zinc-900 border-amber-400/50",
+            annualFee: 0, waiverSpend: 0, headlineRate: "Extra 25% Off Restaurant Bills • LTF",
+            usp: "Lifetime free card giving complimentary EazyDiner Prime membership and an extra 25% instant discount on PayEazy restaurant bills.",
+            whenToGet: "Zero-cost essential for frequent restaurant diners—saves ₹500–₹1,000 per group dinner with zero annual fee hurdle.",
+            metrics: { cashbackRate: "25% Instant Off", monthlyCap: "Up to ₹1,000 / txn", platformLock: "EazyDiner PayEazy", extraPerk: "EazyDiner Prime" }
+          },
+          {
+            rank: 4, name: "Axis Bank ACE", issuer: "Axis Bank × Google Pay", type: "Food + Utility Combo",
+            cardGradient: "from-indigo-950 via-slate-900 to-zinc-900 border-indigo-400/50",
+            annualFee: 499, waiverSpend: 200000, headlineRate: "4% on Swiggy, Zomato & Ola + 5% Bills",
+            usp: "Combines 4% cashback on food delivery with 5% on utility bills via Google Pay and 1.5% unlimited base cashback.",
+            whenToGet: "Great single-card utility + food workhorse if you already pay electricity/broadband bills on Google Pay.",
+            metrics: { cashbackRate: "4% Food / 5% Bills", monthlyCap: "₹500 / mo (4%+5%)", platformLock: "Swiggy & Zomato", extraPerk: "4 Dom Lounges/yr" }
+          },
+          {
+            rank: 5, name: "HDFC Millennia", issuer: "HDFC Bank", type: "Entry Digital & Zomato/Swiggy",
+            cardGradient: "from-blue-950 via-slate-900 to-zinc-900 border-blue-400/50",
+            annualFee: 1000, waiverSpend: 100000, headlineRate: "5% on Zomato, Swiggy, Amazon & Flipkart",
+            usp: "Low ₹1L annual fee-waiver threshold with 5% cashback across top food and shopping portals + up to 20% Swiggy Dineout off.",
+            whenToGet: "Easiest fee waiver (₹1L/year) among major bank cards for young professionals starting their credit portfolio.",
+            metrics: { cashbackRate: "5% Partner Merchants", monthlyCap: "₹1,000 / cycle", platformLock: "Zomato & Swiggy", extraPerk: "₹1K Voucher @ ₹1L/Qtr" }
+          }
+        ],
+        grocery: [
+          {
+            rank: 1, name: "HSBC Live+ Credit Card", issuer: "HSBC India", type: "Omnichannel Grocery Leader",
+            cardGradient: "from-rose-950 via-red-900 to-slate-900 border-rose-400/50",
+            annualFee: 999, waiverSpend: 200000, headlineRate: "10% Cashback Online & Offline Supermarkets",
+            usp: "Covers Blinkit, Zepto, Instamart, BigBasket AND local supermarkets/DMart under one flat 10% cashback umbrella.",
+            whenToGet: "Best all-round grocery card if you mix quick-commerce apps with weekend supermarket runs; fee waived at ₹2L annual spend.",
+            metrics: { groceryYield: "10% Direct Cashback", monthlyCap: "₹1,200 / mo (Shared)", coverage: "All Online + Offline", minOrder: "No Min Spend" }
+          },
+          {
+            rank: 2, name: "Federal Paisaback Card", issuer: "Federal Bank × Paisabazaar", type: "Quick-Commerce Specialist",
+            cardGradient: "from-teal-950 via-emerald-900 to-slate-900 border-teal-400/50",
+            annualFee: 500, waiverSpend: 150000, headlineRate: "7.5% on Blinkit, Zepto, Instamart & DMart",
+            usp: "Explicitly whitelists Blinkit, Zepto, Swiggy Instamart, BigBasket, Reliance Fresh & DMart at 1 CashPoint = ₹1.",
+            whenToGet: "Low ₹500 fee (waived at ₹1.5L spend) makes it ideal for households ordering across Blinkit, Zepto, and DMart.",
+            metrics: { groceryYield: "7.5% CashPoints (1:1)", monthlyCap: "1,000 Pts / mo", coverage: "Blinkit/Zepto/DMart", minOrder: "MCC 5411 Eligible" }
+          },
+          {
+            rank: 3, name: "Swiggy BLCK HDFC Card", issuer: "HDFC Bank × Swiggy", type: "Instamart Heavy-User Card",
+            cardGradient: "from-orange-950 via-orange-800 to-stone-900 border-orange-400/50",
+            annualFee: 1000, waiverSpend: 200000, headlineRate: "10% on Swiggy Instamart (Up to ₹1,500/mo)",
+            usp: "Delivers ₹1,500/cycle cashback cap on Instamart grocery orders above ₹249 with complimentary Swiggy One free delivery.",
+            whenToGet: "Unbeatable if Swiggy Instamart is your primary grocery channel and monthly basket size exceeds ₹249.",
+            metrics: { groceryYield: "10% Statement Credit", monthlyCap: "₹1,500 / cycle", coverage: "Swiggy Instamart", minOrder: "₹249 per order" }
+          },
+          {
+            rank: 4, name: "Tata Neu Infinity HDFC", issuer: "HDFC Bank × Tata Neu", type: "BigBasket & Tata Ecosystem",
+            cardGradient: "from-purple-950 via-indigo-950 to-slate-900 border-purple-400/50",
+            annualFee: 1499, waiverSpend: 300000, headlineRate: "Up to 10% NeuCoins on BigBasket (1:1)",
+            usp: "Earns 5% base NeuCoins + 5% NeuPass bonus on BigBasket groceries (1 NeuCoin = ₹1) plus 1.5% on RuPay UPI spends.",
+            whenToGet: "Best for monthly BigBasket bulk shoppers and Tata brand loyalists (Croma, 1mg, Air India) spending ₹3L+/year.",
+            metrics: { groceryYield: "Up to 10% NeuCoins", monthlyCap: "2,000 Coins / mo", coverage: "BigBasket / Tata Neu", minOrder: "No Min Spend" }
+          },
+          {
+            rank: 5, name: "Reliance SBI Card PRIME", issuer: "SBI Card × Reliance", type: "JioMart & Reliance Retail",
+            cardGradient: "from-blue-950 via-sky-900 to-slate-900 border-sky-400/50",
+            annualFee: 2999, waiverSpend: 300000, headlineRate: "5% Value-Back on JioMart & Reliance Smart",
+            usp: "20 reward points per ₹100 on JioMart, Reliance Smart, and AJIO plus complimentary domestic & international lounge access.",
+            whenToGet: "Only worthwhile if your household shops heavily at Reliance Smart/JioMart and crosses ₹3L annual spend for fee waiver.",
+            metrics: { groceryYield: "5% (20 Pts / ₹100)", monthlyCap: "Category Caps Apply", coverage: "JioMart / Rel. Smart", minOrder: "Card Swipe/Online" }
+          }
+        ],
+        ecommerce: [
+          {
+            rank: 1, name: "SBI Cashback Card", issuer: "SBI Card", type: "Universal E-Commerce Winner",
+            cardGradient: "from-blue-950 via-indigo-900 to-slate-900 border-blue-400/50",
+            annualFee: 999, waiverSpend: 200000, headlineRate: "5% Flat Cashback Across All Shopping Sites",
+            usp: "Unlike co-branded cards, earns 5% across Amazon, Flipkart, Myntra, Ajio, Nykaa, and D2C brand websites simultaneously.",
+            whenToGet: "The single highest-ROI e-commerce card in India for shoppers spending up to ₹1L/month online; ₹2L annual spend waives fee.",
+            metrics: { onlineYield: "5% All Online", monthlyCap: "₹5,000 / cycle", merchantScope: "Universal Online", annualWaiver: "₹2,00,000" }
+          },
+          {
+            rank: 2, name: "Amazon Pay ICICI Card", issuer: "ICICI Bank × Amazon", type: "Lifetime Free Amazon Staple",
+            cardGradient: "from-zinc-900 via-slate-800 to-amber-950 border-amber-400/50",
+            annualFee: 0, waiverSpend: 0, headlineRate: "5% Unlimited Cashback (Prime) • LTF",
+            usp: "Zero monthly cap on 5% Amazon Pay balance cashback for Prime members (3% non-Prime) + 2% on 100+ Amazon Pay partners.",
+            whenToGet: "Zero-fee no-brainer for every Amazon Prime household—especially for big-ticket electronics where capped cards max out.",
+            metrics: { onlineYield: "5% Prime / 3% Non-Prime", monthlyCap: "Unlimited (No Cap)", merchantScope: "Amazon + Pay Partners", annualWaiver: "Lifetime Free" }
+          },
+          {
+            rank: 3, name: "Flipkart Axis Bank Card", issuer: "Axis Bank × Flipkart", type: "Flipkart, Myntra & Cleartrip",
+            cardGradient: "from-yellow-950 via-blue-950 to-slate-900 border-yellow-400/50",
+            annualFee: 500, waiverSpend: 350000, headlineRate: "5% Unlimited on Flipkart & Cleartrip",
+            usp: "Direct statement cashback with no upper cap on Flipkart & Cleartrip plus 4% on preferred partners (Swiggy, PVR, Uber).",
+            whenToGet: "Great during Big Billion Days and frequent Flipkart/Cleartrip bookings; ₹3.5L annual spend waives the ₹500 fee.",
+            metrics: { onlineYield: "5% Flipkart / 4% Pref.", monthlyCap: "Unlimited (No Cap)", merchantScope: "Flipkart / Cleartrip", annualWaiver: "₹3,50,000" }
+          },
+          {
+            rank: 4, name: "HDFC Regalia Gold", issuer: "HDFC Bank", type: "Fashion, Beauty & SmartBuy Vouchers",
+            cardGradient: "from-amber-900 via-yellow-900/80 to-stone-900 border-amber-400/50",
+            annualFee: 2500, waiverSpend: 400000, headlineRate: "13.3% on Myntra, Nykaa & Reliance Digital",
+            usp: "5X reward points on Myntra, Nykaa, Marks & Spencer, and Reliance Digital + ₹1,500 quarterly brand vouchers on ₹1.5L spend.",
+            whenToGet: "Outperforms flat 5% cashback cards if you spend heavily on fashion/beauty (Myntra/Nykaa) and hit ₹4L annual fee waiver.",
+            metrics: { onlineYield: "13.3% Partner Brands", monthlyCap: "5,000 Pts / mo", merchantScope: "Myntra/Nykaa/Rel.Dig", annualWaiver: "₹4,00,000" }
+          },
+          {
+            rank: 5, name: "Axis SuperMoney RuPay", issuer: "Axis Bank × Super.money", type: "Fintech UPI & Quick Checkout",
+            cardGradient: "from-emerald-950 via-teal-900 to-slate-900 border-emerald-400/50",
+            annualFee: 0, waiverSpend: 0, headlineRate: "3% on UPI Checkouts • Lifetime Free",
+            usp: "Brings 3% instant cashback to UPI intent checkouts across food, quick-commerce, and offline QR merchants with zero annual fee.",
+            whenToGet: "Essential zero-fee card for checkout flows where entering a 16-digit card number is slower than 1-tap UPI intent.",
+            metrics: { onlineYield: "3% UPI Checkouts", monthlyCap: "₹500 / mo", merchantScope: "All UPI Merchants", annualWaiver: "Lifetime Free" }
+          }
+        ]
+      }
     };
 
-    let appState = JSON.parse(localStorage.getItem("fintech_voc_state")) || DEFAULT_DATA;
+    let appState = JSON.parse(localStorage.getItem("fintech_voc_state_v3")) || DEFAULT_DATA;
     let selectedApp = "ALL";
+    let activeTab = "voc";
+    let activeCardCategory = "overall";
+    let userSpendTier = 1100000;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["voc", "ads", "cards"].forEach(t => {
+        document.getElementById(`tabView-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tabBtn-${t}`).className = t === tab
+          ? "nav-tab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5"
+          : "nav-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5";
+      });
+      document.getElementById("globalAppControls").classList.toggle("hidden", tab === "cards");
+      if (tab === "ads") renderPaidAdsTab();
+      if (tab === "cards") renderCardLab();
+    }
 
     function selectApp(appName) {
       selectedApp = appName;
       document.querySelectorAll(".app-pill").forEach(btn => {
-        if (btn.dataset.app === appName) {
-          btn.classList.remove("pill-inactive");
-          btn.classList.add("pill-active");
-        } else {
-          btn.classList.remove("pill-active");
-          btn.classList.add("pill-inactive");
-        }
+        btn.classList.toggle("pill-active", btn.dataset.app === appName);
+        btn.classList.toggle("pill-inactive", btn.dataset.app !== appName);
       });
-      if (appName !== "ALL") {
-        document.getElementById("copilotAppSelect").value = appName;
-      }
+      if (appName !== "ALL") document.getElementById("copilotAppSelect").value = appName;
       renderDashboard();
+      renderPaidAdsTab();
       runCopilot();
     }
 
     function renderDashboard() {
-      const filtered = selectedApp === "ALL"
-        ? appState.apps
-        : appState.apps.filter(a => a.name === selectedApp);
-
-      // 1. KPI Strip
+      const filtered = selectedApp === "ALL" ? appState.apps : appState.apps.filter(a => a.name === selectedApp);
       const avgRating = (filtered.reduce((s, a) => s + a.rating, 0) / filtered.length).toFixed(2);
       const topApp = filtered[0];
+
       document.getElementById("kpiStrip").innerHTML = `
-        <div class="glass-card rounded-xl p-4">
-          <p class="text-xs text-slate-400">Tracked Fintech Cohort</p>
-          <p class="text-2xl font-extrabold text-white mt-1">${selectedApp === "ALL" ? "5 Top Apps" : topApp.name}</p>
-          <p class="text-[11px] text-blue-400 mt-1">Play Store + YouTube + Email</p>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Active Cohort</p>
+          <p class="text-2xl font-extrabold text-white mt-1">${selectedApp === "ALL" ? "5 Fintechs" : topApp.name}</p>
+          <p class="text-[11px] text-indigo-400 mt-1">Play Store • YouTube • News • Ads</p>
         </div>
-        <div class="glass-card rounded-xl p-4">
-          <p class="text-xs text-slate-400">Avg Play Store Rating</p>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Avg Store Rating</p>
           <p class="text-2xl font-extrabold text-emerald-400 mt-1">${avgRating} ★</p>
-          <p class="text-[11px] text-slate-400 mt-1">Across active 2026 builds</p>
+          <p class="text-[11px] text-slate-400 mt-1">2026 live builds</p>
         </div>
-        <div class="glass-card rounded-xl p-4">
-          <p class="text-xs text-slate-400">#1 Onboarding Churn Driver</p>
-          <p class="text-base sm:text-lg font-bold text-amber-300 mt-1 leading-tight">${selectedApp === "ALL" ? "Re-KYC & Fee Transparency" : topApp.topFriction}</p>
-          <p class="text-[11px] text-slate-400 mt-1">Extracted from 1★–3★ reviews</p>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">#1 Churn Driver</p>
+          <p class="text-sm sm:text-base font-bold text-amber-300 mt-1 leading-snug">${selectedApp === "ALL" ? "Re-KYC & Fee Clarity" : topApp.topFriction}</p>
+          <p class="text-[11px] text-slate-400 mt-1">1★–3★ VoC cluster</p>
         </div>
-        <div class="glass-card rounded-xl p-4">
-          <p class="text-xs text-slate-400">Latest Release Velocity</p>
-          <p class="text-2xl font-extrabold text-white mt-1">${selectedApp === "ALL" ? "Nov–Dec '26" : topApp.releaseDate}</p>
-          <p class="text-[11px] text-purple-400 mt-1">Bi-weekly feature rollouts</p>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs text-slate-400">Active Ad Creatives</p>
+          <p class="text-2xl font-extrabold text-blue-400 mt-1">${filtered.reduce((s, a) => s + (a.adsData ? a.adsData.metaActive + a.adsData.googleActive : 0), 0)}</p>
+          <p class="text-[11px] text-slate-400 mt-1">Meta + Google India</p>
         </div>
       `;
 
-      // 2. Scorecard Table
       const badgeColors = {
         emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
         amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
         rose: "bg-rose-500/15 text-rose-300 border-rose-500/30",
         blue: "bg-blue-500/15 text-blue-300 border-blue-500/30"
       };
-      document.getElementById("scorecardBody").innerHTML = appState.apps.map(app => {
-        const isSelected = selectedApp === app.name;
-        return `
-          <tr onclick="selectApp('${app.name}')" class="cursor-pointer transition ${isSelected ? 'bg-blue-600/15' : 'hover:bg-slate-800/50'}">
-            <td class="py-3 pr-3 font-bold text-white">${app.name}</td>
-            <td class="py-3 px-2 font-semibold text-amber-300">${app.rating} ★</td>
-            <td class="py-3 px-2 text-slate-300 text-xs">${app.topFriction}</td>
-            <td class="py-3 px-2 text-right font-mono text-rose-400 text-xs">${app.negShare}</td>
-            <td class="py-3 pl-2 text-right">
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeColors[app.statusColor] || badgeColors.blue}">
-                ${app.status}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      document.getElementById("scorecardBody").innerHTML = appState.apps.map(app => `
+        <tr onclick="selectApp('${app.name}')" class="cursor-pointer transition ${selectedApp === app.name ? 'bg-blue-600/15' : 'hover:bg-slate-800/40'}">
+          <td class="py-3 pr-3 font-bold text-white">${app.name}</td>
+          <td class="py-3 px-2 font-semibold text-amber-300">${app.rating} ★</td>
+          <td class="py-3 px-2 text-slate-300 text-xs">${app.topFriction}</td>
+          <td class="py-3 px-2 text-right mono text-rose-400 text-xs">${app.negShare}</td>
+          <td class="py-3 pl-2 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColors[app.statusColor] || badgeColors.blue}">${app.status}</span>
+          </td>
+        </tr>
+      `).join("");
 
-      // 3. Friction Bars & Quote
-      const target = selectedApp === "ALL" ? appState.apps[1] : filtered[0]; // Default spotlight Jupiter or selected
-      document.getElementById("frictionSubtitle").textContent = selectedApp === "ALL"
-        ? "Spotlight: Jupiter (Click any row left to switch app)"
-        : `Share of 1★–3★ reviews for ${target.name}`;
-
+      const target = selectedApp === "ALL" ? appState.apps[1] : filtered[0];
+      document.getElementById("frictionTitle").textContent = `${target.name} • Root-Cause Friction Mix`;
       document.getElementById("frictionBars").innerHTML = Object.entries(target.frictionBreakdown).map(([label, pct]) => `
         <div>
           <div class="flex justify-between text-xs mb-1">
             <span class="text-slate-300 font-medium">${label}</span>
-            <span class="text-slate-400 font-mono">${pct}%</span>
+            <span class="mono text-slate-400">${pct}%</span>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full" style="width: ${pct}%"></div>
           </div>
         </div>
       `).join("");
-
       document.getElementById("vocQuoteBox").textContent = target.vocQuote;
 
-      // 4. Module 2 Release, YouTube & Email Cards
-      document.getElementById("releaseCardsGrid").innerHTML = filtered.map(app => `
-        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+      // Concise Visual Strategy Cards (No Dense Changelog Lists)
+      document.getElementById("strategyCardsGrid").innerHTML = filtered.map(app => `
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-start justify-between gap-2">
               <div>
                 <h3 class="text-base font-extrabold text-white">${app.name}</h3>
                 <p class="text-[11px] text-slate-400">${app.tagline}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] font-mono text-emerald-400 border border-slate-700">
-                ${app.releaseDate}
-              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColors[app.statusColor] || badgeColors.blue}">${app.status}</span>
             </div>
 
-            <!-- Simulated App Store UI Feature Screen Preview -->
-            <div class="p-3.5 rounded-xl bg-gradient-to-br ${app.uiMockup.accent} border">
-              <div class="flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-300 uppercase">
-                <span>📱 ${app.uiMockup.badge}</span>
-                <span>${app.versionBadge}</span>
-              </div>
-              <p class="text-sm font-bold text-white mt-1.5">${app.uiMockup.headline}</p>
-              <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">${app.uiMockup.sub}</p>
+            <!-- Visual Feature Spotlight -->
+            <div class="p-3.5 rounded-xl bg-gradient-to-br ${app.uiSpotlight.accent} border">
+              <span class="text-[10px] font-bold tracking-wider text-slate-300 uppercase">📱 ${app.uiSpotlight.badge}</span>
+              <p class="text-sm font-bold text-white mt-1">${app.uiSpotlight.headline}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">${app.uiSpotlight.sub}</p>
             </div>
 
-            <!-- Shipped Features -->
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">What's New (Play Store Changelog)</p>
-              <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
-                ${app.shippedFeatures.map(f => `<li>${f}</li>`).join("")}
-              </ul>
-            </div>
+            <!-- Strategic Thesis -->
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white">Brand Thesis:</strong> ${app.strategyPill}
+            </p>
 
-            <!-- PMM Gap Callout -->
             <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-xs text-rose-200">
-              <strong class="text-rose-400">PMM Gap:</strong> ${app.unresolvedGap}
+              <strong class="text-rose-400">VoC Friction Gap:</strong> ${app.unresolvedGap}
             </div>
           </div>
 
-          <!-- YouTube & Lifecycle Email Intel -->
-          <div class="pt-3 border-t border-slate-800 space-y-2 text-xs">
-            <div>
-              <span class="font-bold text-amber-300">▶ YouTube Creator Mix:</span>
-              <span class="text-slate-300"> ${app.youtubeIntel}</span>
+          <div class="pt-3 border-t border-slate-800/80 grid grid-cols-1 gap-2 text-xs">
+            <div class="flex items-start gap-2">
+              <span class="text-amber-400 font-bold shrink-0">▶ Creators:</span>
+              <span class="text-slate-300">${app.youtubeIntel}</span>
             </div>
-            <div>
-              <span class="font-bold text-blue-300">✉ Lifecycle Email Hook:</span>
-              <span class="text-slate-300"> ${app.emailTeardown}</span>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold shrink-0">📰 Macro:</span>
+              <span class="text-slate-300">${app.newsPulse}</span>
             </div>
           </div>
         </article>
       `).join("");
     }
 
+    function renderPaidAdsTab() {
+      const filtered = selectedApp === "ALL" ? appState.apps : appState.apps.filter(a => a.name === selectedApp);
+      const maxTotal = Math.max(...appState.apps.map(a => a.adsData.metaActive + a.adsData.googleActive));
+
+      document.getElementById("adsVolumeChart").innerHTML = filtered.map(app => {
+        const m = app.adsData.metaActive, g = app.adsData.googleActive, total = m + g;
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-white">${app.name}</span>
+              <span class="mono text-slate-300">${total} Ads <span class="text-slate-500">(${m}M / ${g}G)</span></span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden flex">
+              <div class="bg-blue-500 h-full" style="width: ${(m / maxTotal) * 100}%"></div>
+              <div class="bg-amber-400 h-full" style="width: ${(g / maxTotal) * 100}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("adsFormatChart").innerHTML = filtered.map(app => {
+        const f = app.adsData.formats;
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold text-white">${app.name}</span>
+              <span class="mono text-slate-400">${f.video}% Vid • ${f.image}% Img • ${f.text}% Txt</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden flex">
+              <div class="bg-purple-500 h-full" style="width: ${f.video}%"></div>
+              <div class="bg-emerald-400 h-full" style="width: ${f.image}%"></div>
+              <div class="bg-slate-400 h-full" style="width: ${f.text}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const hookTotals = {};
+      filtered.forEach(app => Object.entries(app.adsData.hooks).forEach(([h, v]) => hookTotals[h] = (hookTotals[h] || 0) + v));
+      document.getElementById("adsHookChart").innerHTML = Object.entries(hookTotals)
+        .map(([k, v]) => [k, Math.round(v / filtered.length)])
+        .sort((a, b) => b[1] - a[1])
+        .map(([hook, pct]) => `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-200 font-medium">${hook}</span>
+              <span class="mono text-purple-300">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `).join("");
+
+      const riskBadges = {
+        High: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        Medium: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        Low: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+      };
+      document.getElementById("promiseVsRealityBody").innerHTML = filtered.map(app => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-3 pr-3 font-bold text-white">${app.name}</td>
+          <td class="py-3 px-2 text-blue-300">“${app.adsData.topAdPromise}”</td>
+          <td class="py-3 px-2 text-slate-300">${app.topFriction}</td>
+          <td class="py-3 pl-2 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${riskBadges[app.adsData.disconnectRisk]}">${app.adsData.disconnectRisk}</span>
+          </td>
+        </tr>
+      `).join("");
+
+      const allWinners = [];
+      filtered.forEach(app => (app.adsData.evergreenAds || []).forEach(ad => allWinners.push({ brand: app.name, ...ad })));
+      allWinners.sort((a, b) => b.daysLive - a.daysLive);
+      document.getElementById("evergreenAdsBody").innerHTML = allWinners.map(ad => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-3 pr-3 font-bold text-white">${ad.brand}</td>
+          <td class="py-3 px-2 text-xs"><span class="text-slate-200 font-semibold">${ad.platform}</span> <span class="text-slate-400">(${ad.format})</span></td>
+          <td class="py-3 px-2 text-slate-200 text-xs">“${ad.headline}”</td>
+          <td class="py-3 px-2 text-xs text-blue-400 mono">${ad.funnel}</td>
+          <td class="py-3 pl-2 text-right mono font-bold text-emerald-400 text-xs">${ad.daysLive}d</td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // TAB 3: CREDIT CARD PM BENCHMARK LAB LOGIC
+    // =========================================================================
+    function selectCardCategory(cat) {
+      activeCardCategory = cat;
+      ["overall", "travel", "food", "grocery", "ecommerce"].forEach(c => {
+        document.getElementById(`catBtn-${c}`).className = c === cat
+          ? "cat-tab-active px-4 py-2 rounded-xl text-xs sm:text-sm border transition"
+          : "cat-tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition";
+      });
+      renderCardLab();
+    }
+
+    function setSpendTier(amount) {
+      userSpendTier = amount;
+      document.querySelectorAll(".spend-btn").forEach(btn => {
+        const isMatch = Number(btn.dataset.spend) === amount;
+        btn.className = isMatch
+          ? "spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition"
+          : "spend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      renderCardLab();
+    }
+
+    function getWaiverBadge(card) {
+      if (card.annualFee === 0) {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Lifetime Free (₹0)</span>`;
+      }
+      if (card.waiverSpend > 0 && userSpendTier >= card.waiverSpend) {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ Fee Waived @ Your Spend</span>`;
+      }
+      if (card.waiverSpend === 0) {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Paid Card (₹${card.annualFee.toLocaleString('en-IN')}/yr • No Waiver)</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">Fee ₹${card.annualFee.toLocaleString('en-IN')} (Waiver @ ₹${(card.waiverSpend / 100000).toFixed(1).replace('.0', '')}L)</span>`;
+    }
+
+    function renderCardLab() {
+      const cards = (appState.creditCards && appState.creditCards[activeCardCategory]) || DEFAULT_DATA.creditCards[activeCardCategory];
+
+      // 1. Visual Credit Card Deck
+      document.getElementById("cardDeckGrid").innerHTML = cards.map(card => `
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3.5">
+            <!-- Realistic Metallic/Gradient Card Visual -->
+            <div class="p-4 rounded-xl bg-gradient-to-br ${card.cardGradient} border relative overflow-hidden shadow-lg">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded bg-black/30 text-white">
+                  #${card.rank} • ${card.issuer}
+                </span>
+                <span class="text-xs font-mono text-white/80">💳 EMV</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white mt-3 tracking-tight">${card.name}</h3>
+              <p class="text-[11px] text-white/75">${card.type}</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-amber-300">${card.headlineRate}</span>
+              </div>
+            </div>
+
+            <!-- Fee Waiver Status Pill -->
+            <div class="flex items-center justify-between gap-2">
+              ${getWaiverBadge(card)}
+              <span class="text-[11px] mono text-slate-400">Fee: ₹${card.annualFee.toLocaleString('en-IN')}</span>
+            </div>
+
+            <!-- Core USP -->
+            <p class="text-xs text-slate-200 leading-relaxed">
+              <strong class="text-indigo-300">Core USP:</strong> ${card.usp}
+            </p>
+          </div>
+
+          <!-- When Should You Get This Card Callout -->
+          <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/25 text-xs text-emerald-100 leading-relaxed">
+            <strong class="text-emerald-400 block mb-0.5">🎯 When to Get This Card:</strong>
+            ${card.whenToGet}
+          </div>
+        </article>
+      `).join("");
+
+      // 2. Dynamic Category-Specific Comparison Matrix
+      const metricKeys = Object.keys(cards[0].metrics);
+      const labelMap = {
+        baseYield: "Reward Yield", acceleratedCap: "Monthly Cap", loungeQuota: "Lounge Access", forexMarkup: "Forex Markup",
+        transferRatio: "Miles Transfer", milestoneBonus: "Milestone Perks", cashbackRate: "Cashback Rate",
+        monthlyCap: "Monthly Cap", platformLock: "Platform Scope", extraPerk: "Bonus Perk",
+        groceryYield: "Grocery Yield", coverage: "Store / App Coverage", minOrder: "Min Order Rule",
+        onlineYield: "Online Yield", merchantScope: "Merchant Coverage", annualWaiver: "Fee Waiver Spend"
+      };
+
+      const catTitles = {
+        overall: "Overall All-Rounder Feature & Waiver Matrix",
+        travel: "Travel & Air-Miles Economics Matrix (Transfer Ratio, Lounges & Forex)",
+        food: "Food Delivery & Dining Economics Matrix (Caps & Platform Scope)",
+        grocery: "Grocery & Quick-Commerce Matrix (Omnichannel vs. App-Locked)",
+        ecommerce: "E-Commerce & UPI Checkout Matrix (Caps & Merchant Breadth)"
+      };
+      document.getElementById("cardMatrixTitle").textContent = catTitles[activeCardCategory];
+
+      document.getElementById("cardMatrixHead").innerHTML = `
+        <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+          <th class="py-2.5 pr-3">Rank & Card</th>
+          ${metricKeys.map(k => `<th class="py-2.5 px-2">${labelMap[k] || k}</th>`).join("")}
+          <th class="py-2.5 pl-2 text-right">Your Spend Verdict</th>
+        </tr>
+      `;
+
+      document.getElementById("cardMatrixBody").innerHTML = cards.map(card => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-3 pr-3">
+            <span class="font-bold text-white">#${card.rank} ${card.name}</span>
+            <span class="block text-[11px] text-slate-400">${card.issuer}</span>
+          </td>
+          ${metricKeys.map(k => `<td class="py-3 px-2 text-xs text-slate-200 font-medium">${card.metrics[k]}</td>`).join("")}
+          <td class="py-3 pl-2 text-right">${getWaiverBadge(card)}</td>
+        </tr>
+      `).join("");
+    }
+
     async function runCopilot() {
       const appName = document.getElementById("copilotAppSelect").value;
       const frictionKey = document.getElementById("copilotFrictionSelect").value;
-      const apiKey = document.getElementById("geminiKeyInput").value.trim();
-      const outputEl = document.getElementById("copilotOutput");
-      const btn = document.getElementById("copilotBtn");
-
       const presets = {
         kyc: {
-          hook: `Complete ${appName} Video-KYC in 90 Seconds — Zero Branch Visits, Instant Account Unlock`,
-          sequence: [
-            "Day 0 (Push, +15 mins): 'Your PAN is verified! Finish your 60-sec selfie check now before your session expires.'",
-            "Day 2 (WhatsApp): 'Stuck on Re-KYC? Tap here for a 1-click Aadhaar XML refresh — takes 45 seconds.'",
-            "Day 7 (Email): 'Don't let your rewards pause — complete KYC today and unlock instant UPI + card access.'"
-          ],
-          compliance: "PASS WITH GUARDRAIL: Under RBI 2026 KYC Amendment Directions, explicitly display why Re-KYC is triggered and provide a non-bot escalation link inside the notification."
+          hook: `Complete ${appName} Video-KYC in 90 Seconds — Instant Account Unlock`,
+          sequence: ["Day 0 Push: 'PAN verified! Finish your 60-sec selfie check now.'", "Day 2 WhatsApp: '1-click Aadhaar XML refresh — takes 45 seconds.'", "Day 7 Email: 'Unlock instant UPI & card rewards today.'"],
+          compliance: "RBI 2026 KYC Directions: State exact Re-KYC trigger reason + provide human escalation link."
         },
         fees: {
-          hook: `100% Transparent Pricing on ${appName} — Zero Hidden Charges, Clear Key Fact Statement Upfront`,
-          sequence: [
-            "Day 0 (In-App): Show itemized APR, processing fee (₹), and net disbursal amount before OTP consent.",
-            "Day 2 (Email): 'Your personalized Key Fact Statement (KFS) — zero hidden foreclosure surprises.'",
-            "Day 5 (Push): 'Compare your net savings: zero annual fee when you activate auto-pay this week.'"
-          ],
-          compliance: "RBI MANDATE CHECK: Complies with RBI Digital Lending KFS rules & 2026 Anti-Dark-Pattern Directions by removing pre-ticked insurance/add-on boxes."
+          hook: `100% Transparent Pricing on ${appName} — Upfront Key Fact Statement`,
+          sequence: ["Day 0 In-App: Show itemized APR & processing fee before OTP.", "Day 2 Email: 'Your personalized Key Fact Statement (KFS).'", "Day 5 Push: 'Zero annual fee when you activate auto-pay.'"],
+          compliance: "RBI Digital Lending & Anti-Dark-Pattern Rules: No pre-ticked add-on boxes."
         },
         rewards: {
-          hook: `Guaranteed Cashback Every Swipe on ${appName} — No Confusing Coin Conversions`,
-          sequence: [
-            "Day 0 (Push): 'Earn flat 2%–3% direct statement cashback on UPI & merchant spends — zero redemption caps.'",
-            "Day 3 (Email): 'See what you missed: ₹640 in guaranteed merchant cashback unlocked this month.'",
-            "Day 7 (WhatsApp): 'Link your RuPay card to UPI in 1 tap and get ₹100 instant cashback on your first scan.'"
-          ],
-          compliance: "ASCI DISCLOSURE CHECK: Clearly state monthly cashback caps and excluded MCC categories (fuel/rent/wallet) in primary banner footnotes."
+          hook: `Guaranteed Cashback Every Swipe on ${appName} — Zero Coin Confusion`,
+          sequence: ["Day 0 Push: 'Earn flat 2%–3% direct statement cashback on UPI.'", "Day 3 Email: 'See ₹640 in guaranteed merchant cashback unlocked.'", "Day 7 WhatsApp: 'Link RuPay card to UPI for ₹100 instant bonus.'"],
+          compliance: "ASCI Disclosure Rule: State monthly cashback caps and excluded MCCs upfront."
         },
         payments: {
-          hook: `Bank-Grade UPI Reliability on ${appName} — Instant Auto-Refund Protection on Failed Txns`,
-          sequence: [
-            "Day 0 (Instant Push): 'Payment pending at receiver bank — auto-refund tracker active (Ref #8821).'",
-            "Day 1 (WhatsApp): 'Good news: Your ₹1,250 failed UPI refund has been credited back to your source account.'",
-            "Day 4 (In-App): 'Switch to UPI Lite for 1-tap PIN-less payments under ₹500 with 99.9% success rate.'"
-          ],
-          compliance: "NPCI / RBI TAT ALIGNED: Explicitly communicates T+1 auto-reversal timelines per RBI Harmonisation of Turn Around Time (TAT) guidelines."
+          hook: `Bank-Grade UPI Reliability on ${appName} — Auto-Refund Protection`,
+          sequence: ["Day 0 Push: 'Payment pending — auto-refund tracker active.'", "Day 1 WhatsApp: '₹1,250 failed UPI refund credited back.'", "Day 4 In-App: 'Switch to UPI Lite for 99.9% instant success.'"],
+          compliance: "RBI TAT Guidelines: Communicate T+1 auto-reversal timeline clearly."
         }
       };
-
-      // If user entered a Gemini API Key, call Gemini live
-      if (apiKey) {
-        btn.textContent = "⏳ Synthesizing via Gemini...";
-        btn.disabled = true;
-        try {
-          const prompt = `You are a Principal Fintech Product Marketing Manager in India. Target App: ${appName}. Primary User Friction: ${frictionKey}. Return valid JSON with keys: "hook" (string), "sequence" (array of 3 strings for Day 0 Push, Day 2 WhatsApp, Day 7 Email), and "compliance" (string referencing 2026 RBI/ASCI guidelines).`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
-          const data = await res.json();
-          const rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, "").trim();
-          const parsed = JSON.parse(rawText);
-          renderCopilotCards(parsed);
-        } catch (err) {
-          renderCopilotCards(presets[frictionKey]);
-        } finally {
-          btn.textContent = "✨ Generate GTM & Copy Playbook";
-          btn.disabled = false;
-        }
-        return;
-      }
-
-      renderCopilotCards(presets[frictionKey]);
-    }
-
-    function renderCopilotCards(plan) {
+      const plan = presets[frictionKey];
       document.getElementById("copilotOutput").innerHTML = `
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">1. App Store & Landing Hero Hook</span>
-          <p class="text-sm font-bold text-white leading-snug">“${plan.hook}”</p>
-          <p class="text-xs text-slate-400">Designed to neutralize top 1★ Play Store objection directly at install/onboarding.</p>
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase text-blue-400">1. Hero Value Prop</span>
+          <p class="text-sm font-bold text-white">“${plan.hook}”</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. 3-Step Lifecycle Recovery Flow</span>
-          <ul class="space-y-1.5 text-xs text-slate-300">
-            ${plan.sequence.map(s => `<li class="leading-snug">• ${s}</li>`).join("")}
-          </ul>
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase text-emerald-400">2. Lifecycle Recovery Sequence</span>
+          <ul class="space-y-1 text-xs text-slate-300">${plan.sequence.map(s => `<li>• ${s}</li>`).join("")}</ul>
         </div>
-        <div class="p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. RBI & ASCI Compliance Guardrail</span>
-          <p class="text-xs text-slate-200 leading-relaxed">${plan.compliance}</p>
+        <div class="p-4 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase text-amber-400">3. RBI / ASCI Guardrail</span>
+          <p class="text-xs text-slate-200">${plan.compliance}</p>
         </div>
       `;
     }
@@ -611,27 +1071,30 @@
         const json = await res.json();
         if (json && Array.isArray(json.apps)) {
           appState = json;
-          localStorage.setItem("fintech_voc_state", JSON.stringify(appState));
-          localStorage.setItem("fintech_voc_url", url);
+          localStorage.setItem("fintech_voc_state_v3", JSON.stringify(appState));
           document.getElementById("syncStatusBadge").innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Synced: ${json.lastUpdated || "Live Feed"}`;
           renderDashboard();
+          renderPaidAdsTab();
+          renderCardLab();
           toggleSyncModal(false);
         }
       } catch (e) {
-        alert("Could not fetch JSON. Ensure the GitHub Raw URL or public endpoint allows CORS.");
+        alert("Could not fetch JSON. Verify the GitHub Raw URL.");
       }
     }
 
     function resetDefaultData() {
-      localStorage.removeItem("fintech_voc_state");
-      localStorage.removeItem("fintech_voc_url");
+      localStorage.removeItem("fintech_voc_state_v3");
       appState = DEFAULT_DATA;
       renderDashboard();
+      renderPaidAdsTab();
+      renderCardLab();
       toggleSyncModal(false);
     }
 
-    // Boot
     renderDashboard();
+    renderPaidAdsTab();
+    renderCardLab();
     runCopilot();
   </script>
 </body>
