@@ -75,4 +75,37 @@ def fetch_youtube_indian_data(app_name):
 
 if __name__ == "__main__":
     main(if "creditCards" in feed:
-        feed["creditCards"] = refresh_credit_cards_with_gemini(feed["creditCards"]))
+        feed["creditCards"] = def refresh_credit_cards_with_gemini(current_cards):
+    queries = [
+        "new co-branded credit card launched India 2026",
+        "best credit card India rewards cashback fee waiver 2026",
+        "credit card devaluation reward cap change India 2026"
+    ]
+    headlines = []
+    for q in queries:
+        headlines.extend(fetch_fintech_news(q))
+
+    prompt = f"""
+    You are a Principal Fintech & Credit Card Product Manager in India (current date: December 2026).
+    Review these recent Indian credit card launch & devaluation headlines:
+    {chr(10).join(set(headlines))}
+
+    Current dashboard JSON for creditCards:
+    {json.dumps(current_cards)}
+
+    Task:
+    1. Automatically discover any major newly launched or top-performing Indian bank/fintech credit cards (e.g., Eternal SBI Credit Card, MakeMyTrip ICICI Card, HDFC Infinia, Axis Atlas, HSBC TravelOne, HSBC Live+, SBI Cashback, Federal Scapia, Axis SuperMoney RuPay, Tata Neu Infinity, Federal Paisaback).
+    2. Ensure all 5 categories ("overall", "travel", "food", "grocery", "ecommerce") contain the true Top 5 cards ranked 1 to 5 based on current 2026 reward rates, monthly caps, and fee-waiver economics.
+    3. Update any changed fees, caps, or newly launched cards automatically while strictly preserving the exact JSON schema ("rank", "name", "issuer", "type", "cardGradient", "annualFee", "waiverSpend", "headlineRate", "usp", "whenToGet", "metrics").
+    4. Return ONLY valid JSON.
+    """
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+    res = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
+    if res.ok:
+        text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+        clean = text.replace("```json", "").replace("```", "").strip()
+        try:
+            return json.loads(clean)
+        except Exception:
+            return current_cards
+    return current_cards(feed["creditCards"]))
