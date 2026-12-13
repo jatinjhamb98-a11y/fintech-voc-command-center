@@ -74,4 +74,5 @@ def fetch_youtube_indian_data(app_name):
     return f"Top India YouTube videos: {', '.join(top_titles)}"
 
 if __name__ == "__main__":
-    main()
+    main(if "creditCards" in feed:
+        feed["creditCards"] = refresh_credit_cards_with_gemini(feed["creditCards"]))
