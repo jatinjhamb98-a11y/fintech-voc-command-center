@@ -986,125 +986,131 @@ function getNetworkBadge(cardName) {
       return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">Fee ₹${card.annualFee.toLocaleString('en-IN')} (Waiver @ ₹${(card.waiverSpend / 100000).toFixed(1).replace('.0', '')}L)</span>`;
     }
 
-    function renderCardLab() {
-      const cards = (appState.creditCards && appState.creditCards[activeCardCategory]) || DEFAULT_DATA.creditCards[activeCardCategory];
+    const REAL_CARD_IMAGES = {
+  "HDFC Infinia Metal": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/8a5e03a3-4636-4f37-8c04-c36634179a03/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Super%20Premium/Infinia%20Credit%20Card/Infinia_Card_264x167.png",
+  "SBI Cashback Card": "https://www.sbicard.com/sbi-card-en/assets/media/images/personal/credit-cards/shopping/cashback-sbi-card/cashback-sbi-card-front.png",
+  "HDFC Regalia Gold": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/3457b42b-1e25-4a2b-891c-3f5547996365/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Super%20Premium/Regalia%20Gold%20Credit%20Card/Regalia-Gold_264x167.png",
+  "Axis SuperMoney RuPay": "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/super-money-rupay-credit-card.png",
+  "HSBC Live+ Credit Card": "https://www.hsbc.co.in/content/dam/hsbc/in/images/credit-cards/live-plus-credit-card-400x252.png",
+  "HSBC TravelOne": "https://www.hsbc.co.in/content/dam/hsbc/in/images/credit-cards/travelone-credit-card-400x252.png",
+  "Axis Atlas Credit Card": "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/atlas-credit-card.png",
+  "Federal Scapia Card": "https://framerusercontent.com/images/k9fB5r5Z8Q2X7Y3w1L9vN4mP6.png",
+  "Adani One ICICI Signature": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/images/credit-card/adani-one-icici-bank-signature-credit-card.png",
+  "Swiggy BLCK HDFC Card": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/c9b78430-45e0-4549-90f9-473385094a21/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Co-Brand/Swiggy%20HDFC%20Bank%20Credit%20Card/Swiggy_Card_264x167.png",
+  "IndusInd EazyDiner Platinum": "https://www.indusind.com/content/dam/indusind-corporate/Other/eazydiner-platinum-credit-card.png",
+  "Axis Bank ACE": "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/ace-credit-card.png",
+  "HDFC Millennia": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/40736887-3a13-48f7-8585-e76999614a0c/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Popular/Millennia%20Credit%20Card/Millennia_264x167.png",
+  "Federal Paisaback Card": "https://www.federalbank.co.in/documents/10180/130611941/Paisaback+Credit+Card.png",
+  "Tata Neu Infinity HDFC": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/29f2a421-c216-4f63-a4d2-8a4f25e21078/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Co-Brand/Tata%20Neu%20Infinity%20HDFC%20Bank%20Credit%20Card/Tata-Neu-Infinity_264x167.png",
+  "Reliance SBI Card PRIME": "https://www.sbicard.com/sbi-card-en/assets/media/images/personal/credit-cards/shopping/reliance-sbi-card-prime/reliance-sbi-card-prime-front.png",
+  "Amazon Pay ICICI Card": "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/images/credit-card/amazon-pay-icici-credit-card.png",
+  "Flipkart Axis Bank Card": "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/flipkart-axis-bank-credit-card.png"
+};
 
-      // 1. Visual Credit Card Deck
-      document.getElementById("cardDeckGrid").innerHTML = cards.map(card => `
-        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-3.5">
-            <!-- Realistic Credit Card Shot -->
-<div class="aspect-[1.62/1] p-4 rounded-2xl bg-gradient-to-br ${card.cardGradient} border relative overflow-hidden shadow-xl flex flex-col justify-between select-none">
-  <!-- Subtle Gloss Overlay -->
-  <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+function renderCardLab() {
+  const cards = (appState.creditCards && appState.creditCards[activeCardCategory]) || DEFAULT_DATA.creditCards[activeCardCategory];
 
-  <!-- Top Row: Rank + Issuer Logo + Network -->
-  <div class="flex items-center justify-between gap-2 relative z-10">
-    <div class="flex items-center gap-2">
-      ${getBrandLogoHTML(card.issuer, "w-7 h-7")}
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block leading-none">#${card.rank} Pick</span>
-        <span class="text-xs font-extrabold text-white leading-tight">${card.issuer}</span>
-      </div>
-    </div>
-    ${getNetworkBadge(card.name)}
-  </div>
+  // 1. Single Clean Card Visual (Real Card Photo with Seamless Metallic Fallback)
+  document.getElementById("cardDeckGrid").innerHTML = cards.map(card => {
+    const imgUrl = REAL_CARD_IMAGES[card.name] || "";
+    return `
+      <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3.5">
+          <!-- Header Row: Rank + Bank Logo + Card Name -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              ${getBrandLogoHTML(card.issuer, "w-8 h-8")}
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300">#${card.rank}</span>
+                  <span class="text-[11px] text-slate-400 font-semibold">${card.issuer}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-extrabold text-white leading-tight">${card.name}</h3>
+              </div>
+            </div>
+            ${getNetworkBadge(card.name)}
+          </div>
 
-  <!-- Middle Row: Metallic EMV Chip + Contactless NFC Icon -->
-  <div class="flex items-center justify-between my-1 relative z-10">
-    <div class="w-9 h-7 rounded-md bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 border border-amber-200/60 shadow-inner grid grid-cols-2 gap-px p-1 opacity-95">
-      <div class="border border-amber-900/40 rounded-xs"></div>
-      <div class="border border-amber-900/40 rounded-xs"></div>
-      <div class="border border-amber-900/40 rounded-xs"></div>
-      <div class="border border-amber-900/40 rounded-xs"></div>
-    </div>
-    <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A4 4 0 018.5 9.5M11.5 17A7.5 7.5 0 0111.5 7M14.5 19.5A11 11 0 0114.5 4.5" />
-    </svg>
-  </div>
-
-  <!-- Bottom Row: Card Name + Headline Yield -->
-  <div class="relative z-10">
-    <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-tight">${card.name}</h3>
-    <div class="mt-1.5 pt-1.5 border-t border-white/15 flex items-center justify-between text-[11px]">
-      <span class="font-bold text-amber-300 truncate">${card.headlineRate}</span>
-      <span class="mono text-[10px] text-white/70 shrink-0 ml-2">•••• 8421</span>
-    </div>
-  </div>
-</div>
-            <div class="p-4 rounded-xl bg-gradient-to-br ${card.cardGradient} border relative overflow-hidden shadow-lg">
+          <!-- Real Card Product Shot Container -->
+          <div class="relative rounded-xl bg-gradient-to-br ${card.cardGradient} border p-3 flex items-center justify-center min-h-[155px] overflow-hidden">
+            ${imgUrl ? `
+              <img src="${imgUrl}"
+                   alt="${card.name}"
+                   class="max-h-36 w-auto object-contain rounded-lg drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-105"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            ` : ""}
+            <!-- Clean Fallback Card Render (Only shows if bank CDN blocks hotlink) -->
+            <div class="${imgUrl ? 'hidden' : ''} w-full aspect-[1.6/1] p-3.5 rounded-xl flex flex-col justify-between">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded bg-black/30 text-white">
-                  #${card.rank} • ${card.issuer}
-                </span>
-                <span class="text-xs font-mono text-white/80">💳 EMV</span>
+                <div class="w-8 h-6 rounded bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 border border-amber-200/60"></div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80">${card.type}</span>
               </div>
-              <h3 class="text-base font-extrabold text-white mt-3 tracking-tight">${card.name}</h3>
-              <p class="text-[11px] text-white/75">${card.type}</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px]">
-                <span class="font-bold text-amber-300">${card.headlineRate}</span>
+              <div>
+                <p class="text-sm font-extrabold text-white">${card.name}</p>
+                <p class="text-[11px] font-semibold text-amber-300 mt-0.5">${card.headlineRate}</p>
               </div>
             </div>
-
-            <!-- Fee Waiver Status Pill -->
-            <div class="flex items-center justify-between gap-2">
-              ${getWaiverBadge(card)}
-              <span class="text-[11px] mono text-slate-400">Fee: ₹${card.annualFee.toLocaleString('en-IN')}</span>
-            </div>
-
-            <!-- Core USP -->
-            <p class="text-xs text-slate-200 leading-relaxed">
-              <strong class="text-indigo-300">Core USP:</strong> ${card.usp}
-            </p>
           </div>
 
-          <!-- When Should You Get This Card Callout -->
-          <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/25 text-xs text-emerald-100 leading-relaxed">
-            <strong class="text-emerald-400 block mb-0.5">🎯 When to Get This Card:</strong>
-            ${card.whenToGet}
+          <!-- Highlighted Reward Rate + Fee Waiver Status -->
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-300">${card.headlineRate}</span>
+            ${getWaiverBadge(card)}
           </div>
-        </article>
-      `).join("");
 
-      // 2. Dynamic Category-Specific Comparison Matrix
-      const metricKeys = Object.keys(cards[0].metrics);
-      const labelMap = {
-        baseYield: "Reward Yield", acceleratedCap: "Monthly Cap", loungeQuota: "Lounge Access", forexMarkup: "Forex Markup",
-        transferRatio: "Miles Transfer", milestoneBonus: "Milestone Perks", cashbackRate: "Cashback Rate",
-        monthlyCap: "Monthly Cap", platformLock: "Platform Scope", extraPerk: "Bonus Perk",
-        groceryYield: "Grocery Yield", coverage: "Store / App Coverage", minOrder: "Min Order Rule",
-        onlineYield: "Online Yield", merchantScope: "Merchant Coverage", annualWaiver: "Fee Waiver Spend"
-      };
+          <!-- Core USP -->
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong class="text-indigo-300">Core USP:</strong> ${card.usp}
+          </p>
+        </div>
 
-      const catTitles = {
-        overall: "Overall All-Rounder Feature & Waiver Matrix",
-        travel: "Travel & Air-Miles Economics Matrix (Transfer Ratio, Lounges & Forex)",
-        food: "Food Delivery & Dining Economics Matrix (Caps & Platform Scope)",
-        grocery: "Grocery & Quick-Commerce Matrix (Omnichannel vs. App-Locked)",
-        ecommerce: "E-Commerce & UPI Checkout Matrix (Caps & Merchant Breadth)"
-      };
-      document.getElementById("cardMatrixTitle").textContent = catTitles[activeCardCategory];
+        <!-- When Should You Get This Card -->
+        <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/25 text-xs text-emerald-100 leading-relaxed">
+          <strong class="text-emerald-400 block mb-0.5">🎯 When to Get This Card:</strong>
+          ${card.whenToGet}
+        </div>
+      </article>
+    `;
+  }).join("");
 
-      document.getElementById("cardMatrixHead").innerHTML = `
-        <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
-          <th class="py-2.5 pr-3">Rank & Card</th>
-          ${metricKeys.map(k => `<th class="py-2.5 px-2">${labelMap[k] || k}</th>`).join("")}
-          <th class="py-2.5 pl-2 text-right">Your Spend Verdict</th>
-        </tr>
-      `;
+  // 2. Category-Specific Feature Matrix Table
+  const metricKeys = Object.keys(cards[0].metrics);
+  const labelMap = {
+    baseYield: "Reward Yield", acceleratedCap: "Monthly Cap", loungeQuota: "Lounge Access", forexMarkup: "Forex Markup",
+    transferRatio: "Miles Transfer", milestoneBonus: "Milestone Perks", cashbackRate: "Cashback Rate",
+    monthlyCap: "Monthly Cap", platformLock: "Platform Scope", extraPerk: "Bonus Perk",
+    groceryYield: "Grocery Yield", coverage: "Store / App Coverage", minOrder: "Min Order Rule",
+    onlineYield: "Online Yield", merchantScope: "Merchant Coverage", annualWaiver: "Fee Waiver Spend"
+  };
 
-      document.getElementById("cardMatrixBody").innerHTML = cards.map(card => `
-        <tr class="hover:bg-slate-800/40">
-          <td class="py-3 pr-3">
-            <span class="font-bold text-white">#${card.rank} ${card.name}</span>
-            <span class="block text-[11px] text-slate-400">${card.issuer}</span>
-          </td>
-          ${metricKeys.map(k => `<td class="py-3 px-2 text-xs text-slate-200 font-medium">${card.metrics[k]}</td>`).join("")}
-          <td class="py-3 pl-2 text-right">${getWaiverBadge(card)}</td>
-        </tr>
-      `).join("");
-    }
+  const catTitles = {
+    overall: "Overall All-Rounder Feature & Waiver Matrix",
+    travel: "Travel & Air-Miles Economics Matrix (Transfer Ratio, Lounges & Forex)",
+    food: "Food Delivery & Dining Economics Matrix (Caps & Platform Scope)",
+    grocery: "Grocery & Quick-Commerce Matrix (Omnichannel vs. App-Locked)",
+    ecommerce: "E-Commerce & UPI Checkout Matrix (Caps & Merchant Breadth)"
+  };
+  document.getElementById("cardMatrixTitle").textContent = catTitles[activeCardCategory];
 
+  document.getElementById("cardMatrixHead").innerHTML = `
+    <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+      <th class="py-2.5 pr-3">Rank & Card</th>
+      ${metricKeys.map(k => `<th class="py-2.5 px-2">${labelMap[k] || k}</th>`).join("")}
+      <th class="py-2.5 pl-2 text-right">Your Spend Verdict</th>
+    </tr>
+  `;
+
+  document.getElementById("cardMatrixBody").innerHTML = cards.map(card => `
+    <tr class="hover:bg-slate-800/40">
+      <td class="py-3 pr-3">
+        <span class="font-bold text-white">#${card.rank} ${card.name}</span>
+        <span class="block text-[11px] text-slate-400">${card.issuer}</span>
+      </td>
+      ${metricKeys.map(k => `<td class="py-3 px-2 text-xs text-slate-200 font-medium">${card.metrics[k]}</td>`).join("")}
+      <td class="py-3 pl-2 text-right">${getWaiverBadge(card)}</td>
+    </tr>
+  `).join("");
+}
     async function runCopilot() {
       const appName = document.getElementById("copilotAppSelect").value;
       const frictionKey = document.getElementById("copilotFrictionSelect").value;
