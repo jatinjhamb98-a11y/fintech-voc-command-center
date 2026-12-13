@@ -710,7 +710,48 @@
       renderPaidAdsTab();
       runCopilot();
     }
+const BRAND_DOMAINS = {
+  "CRED": "cred.club",
+  "Jupiter": "jupiter.money",
+  "Navi": "navi.com",
+  "Slice": "sliceit.com",
+  "Fi": "fi.money",
+  "HDFC Bank": "hdfcbank.com",
+  "SBI Card": "sbicard.com",
+  "Axis Bank": "axisbank.com",
+  "HSBC India": "hsbc.co.in",
+  "ICICI Bank": "icicibank.com",
+  "Federal Bank": "federalbank.co.in",
+  "IndusInd": "indusind.com"
+};
 
+function getBrandLogoHTML(brandName, sizeClass = "w-7 h-7") {
+  const key = Object.keys(BRAND_DOMAINS).find(k => brandName.includes(k)) || brandName;
+  const domain = BRAND_DOMAINS[key];
+  const initials = brandName.slice(0, 2).toUpperCase();
+  if (!domain) {
+    return `<div class="${sizeClass} rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-extrabold text-white shrink-0">${initials}</div>`;
+  }
+  return `
+    <div class="${sizeClass} rounded-lg bg-white p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+      <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+           alt="${brandName} logo"
+           class="w-full h-full object-contain"
+           onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-extrabold text-slate-900\\'>${initials}</span>'" />
+    </div>
+  `;
+}
+
+function getNetworkBadge(cardName) {
+  const lower = cardName.toLowerCase();
+  if (lower.includes("rupay") || lower.includes("supermoney") || lower.includes("neu")) {
+    return `<span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-extrabold tracking-wider text-emerald-300 border border-white/20">RuPay SELECT</span>`;
+  }
+  if (lower.includes("infinia") || lower.includes("regalia") || lower.includes("atlas") || lower.includes("travelone") || lower.includes("scapia")) {
+    return `<span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-extrabold tracking-wider text-amber-300 border border-white/20">VISA INFINITE</span>`;
+  }
+  return `<span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-extrabold tracking-wider text-sky-300 border border-white/20">MASTERCARD</span>`;
+}
     function renderDashboard() {
       const filtered = selectedApp === "ALL" ? appState.apps : appState.apps.filter(a => a.name === selectedApp);
       const avgRating = (filtered.reduce((s, a) => s + a.rating, 0) / filtered.length).toFixed(2);
@@ -777,6 +818,15 @@
         <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
+  <div class="flex items-center gap-2.5">
+    ${getBrandLogoHTML(app.name, "w-9 h-9")}
+    <div>
+      <h3 class="text-base font-extrabold text-white">${app.name}</h3>
+      <p class="text-[11px] text-slate-400">${app.tagline}</p>
+    </div>
+  </div>
+  <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColors[app.statusColor] || badgeColors.blue}">${app.status}</span>
+</div>
               <div>
                 <h3 class="text-base font-extrabold text-white">${app.name}</h3>
                 <p class="text-[11px] text-slate-400">${app.tagline}</p>
@@ -943,7 +993,45 @@
       document.getElementById("cardDeckGrid").innerHTML = cards.map(card => `
         <article class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3.5">
-            <!-- Realistic Metallic/Gradient Card Visual -->
+            <!-- Realistic Credit Card Shot -->
+<div class="aspect-[1.62/1] p-4 rounded-2xl bg-gradient-to-br ${card.cardGradient} border relative overflow-hidden shadow-xl flex flex-col justify-between select-none">
+  <!-- Subtle Gloss Overlay -->
+  <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+
+  <!-- Top Row: Rank + Issuer Logo + Network -->
+  <div class="flex items-center justify-between gap-2 relative z-10">
+    <div class="flex items-center gap-2">
+      ${getBrandLogoHTML(card.issuer, "w-7 h-7")}
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block leading-none">#${card.rank} Pick</span>
+        <span class="text-xs font-extrabold text-white leading-tight">${card.issuer}</span>
+      </div>
+    </div>
+    ${getNetworkBadge(card.name)}
+  </div>
+
+  <!-- Middle Row: Metallic EMV Chip + Contactless NFC Icon -->
+  <div class="flex items-center justify-between my-1 relative z-10">
+    <div class="w-9 h-7 rounded-md bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 border border-amber-200/60 shadow-inner grid grid-cols-2 gap-px p-1 opacity-95">
+      <div class="border border-amber-900/40 rounded-xs"></div>
+      <div class="border border-amber-900/40 rounded-xs"></div>
+      <div class="border border-amber-900/40 rounded-xs"></div>
+      <div class="border border-amber-900/40 rounded-xs"></div>
+    </div>
+    <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A4 4 0 018.5 9.5M11.5 17A7.5 7.5 0 0111.5 7M14.5 19.5A11 11 0 0114.5 4.5" />
+    </svg>
+  </div>
+
+  <!-- Bottom Row: Card Name + Headline Yield -->
+  <div class="relative z-10">
+    <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-tight">${card.name}</h3>
+    <div class="mt-1.5 pt-1.5 border-t border-white/15 flex items-center justify-between text-[11px]">
+      <span class="font-bold text-amber-300 truncate">${card.headlineRate}</span>
+      <span class="mono text-[10px] text-white/70 shrink-0 ml-2">•••• 8421</span>
+    </div>
+  </div>
+</div>
             <div class="p-4 rounded-xl bg-gradient-to-br ${card.cardGradient} border relative overflow-hidden shadow-lg">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded bg-black/30 text-white">
