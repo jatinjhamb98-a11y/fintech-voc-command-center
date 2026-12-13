@@ -63,5 +63,15 @@ def main():
     with open("fintech_feed.json", "w") as f:
         json.dump(feed, f, indent=2)
 
+def fetch_youtube_indian_data(app_name):
+    query = f"{app_name} bank OR credit card OR app review India"
+    url = f"https://www.googleapis.com/youtube/v3/search?part=snippet&q={query}&regionCode=IN&type=video&order=viewCount&maxResults=3&key={GEMINI_KEY}"
+    res = requests.get(url, timeout=30).json()
+    items = res.get("items", [])
+    if not items:
+        return None
+    top_titles = [f"'{i['snippet']['title']}' ({i['snippet']['channelTitle']})" for i in items[:2]]
+    return f"Top India YouTube videos: {', '.join(top_titles)}"
+
 if __name__ == "__main__":
     main()
